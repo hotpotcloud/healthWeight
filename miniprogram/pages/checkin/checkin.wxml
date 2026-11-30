@@ -136,6 +136,9 @@
             <view class="flex-1 chk-medal-entry-main">
                 <text class="h3 chk-medal-entry-title">我的成就徽章</text>
                 <text class="t-xs chk-medal-entry-desc">{{medalText}}</text>
+                <view class="progress-track chk-medal-track">
+                    <view class="progress-fill" style="{{medalBarStyle}}"></view>
+                </view>
             </view>
             <text class="chk-medal-entry-arrow">→</text>
         </view>

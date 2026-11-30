@@ -365,6 +365,12 @@
     min-width: 0;
 }
 
+/* 复用全局 progress-track / progress-fill（半透明白轨道 + 白渐变填充），压在紫色渐变卡上 */
+.chk-medal-track {
+    height: 12rpx;
+    margin-top: 16rpx;
+}
+
 .chk-medal-entry-title {
     display: block;
     color: #FFFFFF;

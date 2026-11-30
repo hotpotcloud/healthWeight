@@ -84,6 +84,7 @@ Page({
         submitCls: 'btn btn-primary btn-block',
 
         medalText: '一路攒下的小勋章，看看解锁了哪些',
+        medalBarStyle: 'width: 0%;',
 
         history: [],
     },
@@ -204,14 +205,18 @@ Page({
         this.renderCalendar();
     },
 
-    // 成就墙入口卡的解锁数：独立请求、静默失败，成功后更新入口文案
+    // 成就墙入口卡的解锁数：独立请求、静默失败，成功后更新入口文案与进度条
     loadMedal() {
         const that = this;
         api.listAchievements().then(function (res) {
             const total = Number(res && res.total) || 0;
             const unlocked = Number(res && res.unlocked_count) || 0;
             if (total > 0) {
-                that.setData({ medalText: '已解锁 ' + unlocked + ' / ' + total + ' 枚小勋章 ✨' });
+                const pct = Math.max(0, Math.min(100, Math.round(unlocked / total * 100)));
+                that.setData({
+                    medalText: '已解锁 ' + unlocked + ' / ' + total + ' 枚小勋章 ✨',
+                    medalBarStyle: 'width: ' + pct + '%;',
+                });
             }
         }).catch(function () {
             // 静默回退：入口卡保持默认引导文案
