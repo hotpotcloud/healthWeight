@@ -27,6 +27,12 @@
 
     <block wx:else>
 
+        <view wx:if="{{isEmpty}}" class="card goal-empty-card anim-up anim-delay-1">
+            <text class="state-emoji">🌱</text>
+            <text class="h3 goal-empty-title">还没有定过目标</text>
+            <text class="t-sm muted goal-empty-desc">不用急，把起始体重填上，就算开始啦</text>
+        </view>
+
         <view class="hero-card goal-hero anim-up anim-delay-1">
             <view class="hero-glow"></view>
             <view class="hero-glow-2"></view>
@@ -90,8 +96,17 @@
             <text class="goal-note-emoji">🌿</text>
             <view class="flex-1">
                 <text class="goal-note-title">这些数字只是帮你估算节奏</text>
-                <text class="goal-note-desc">不精确也没关系，随时都能改。慢慢来，比较快 🌿</text>
+                <text class="goal-note-desc">目标不必激进，每周减 0.5–1kg 更容易坚持；不精确也没关系，随时都能改 🌿</text>
             </view>
+        </view>
+
+        <view class="card-soft goal-note goal-profile-entry anim-up anim-delay-3" hover-class="goal-entry-hover" bindtap="goProfile">
+            <text class="goal-note-emoji">🪪</text>
+            <view class="flex-1">
+                <text class="goal-note-title">编辑个人资料</text>
+                <text class="goal-note-desc">昵称、性别、身高和头像，到「我的」页里改 🌿</text>
+            </view>
+            <text class="goal-entry-arrow">→</text>
         </view>
 
         <button class="btn btn-ghost btn-block goal-back anim-up anim-delay-4" hover-class="btn-hover" bindtap="goBack">← 返回上一页</button>

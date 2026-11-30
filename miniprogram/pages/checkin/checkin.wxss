@@ -166,6 +166,10 @@
     font-weight: 700;
 }
 
+.chk-cell-future .chk-cell-inner {
+    color: #C8D4CD;
+}
+
 .chk-cell-today.chk-cell-checked .chk-cell-inner {
     border: 3rpx solid #FFFFFF;
     box-shadow: 0 0 0 3rpx #0E9F6E, 0 6rpx 16rpx rgba(16, 185, 129, 0.28);

@@ -135,7 +135,7 @@
             <view class="chk-medal-entry-icon">🏅</view>
             <view class="flex-1 chk-medal-entry-main">
                 <text class="h3 chk-medal-entry-title">我的成就徽章</text>
-                <text class="t-xs chk-medal-entry-desc">一路攒下的小勋章，看看解锁了哪些</text>
+                <text class="t-xs chk-medal-entry-desc">{{medalText}}</text>
             </view>
             <text class="chk-medal-entry-arrow">→</text>
         </view>

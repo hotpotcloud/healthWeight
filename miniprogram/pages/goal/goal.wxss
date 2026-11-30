@@ -160,3 +160,34 @@
 .goal-back {
     margin-top: 8rpx;
 }
+
+/* ---------- 空态引导 ---------- */
+.goal-empty-card {
+    text-align: center;
+}
+
+.goal-empty-title {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.goal-empty-desc {
+    display: block;
+    margin-top: 8rpx;
+}
+
+/* ---------- 编辑个人资料入口 ---------- */
+.goal-profile-entry {
+    margin-bottom: 24rpx;
+}
+
+.goal-entry-hover {
+    transform: scale(0.98);
+    opacity: 0.92;
+}
+
+.goal-entry-arrow {
+    margin-left: 16rpx;
+    font-size: 36rpx;
+    color: #0E9F6E;
+}

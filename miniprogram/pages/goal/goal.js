@@ -47,6 +47,7 @@ Page({
     data: {
         isLoading: true,
         isError: false,
+        isEmpty: false,
         isReady: false,
 
         // 目标预览卡
@@ -106,7 +107,7 @@ Page({
 
     loadData() {
         const that = this;
-        this.setData({ isLoading: true, isError: false, isReady: false });
+        this.setData({ isLoading: true, isError: false, isEmpty: false, isReady: false });
         auth.ensureLogin()
             .then(function () {
                 return api.getGoal();
@@ -173,6 +174,7 @@ Page({
         this.setData({
             isLoading: false,
             isError: false,
+            isEmpty: !(start !== null || target !== null || hasDate),
             isReady: true,
             percentText: pct + '%',
             ringStyle: ringStyleFor(pct),
@@ -296,9 +298,10 @@ Page({
         this.setData({ submitting: true, submitText: '正在记…' });
         api.updateGoal(payload)
             .then(function (goal) {
-                // 用接口返回的最新 GoalOut 直接刷新预览卡与表单，不闪骨架屏
+                // 用接口返回的最新 GoalOut 刷新数据与本地快照，再返回上一页（我的页 onShow 会重新拉数据）
                 that.applyGoal(goal);
                 wx.showToast({ title: '记好啦 ✨', icon: 'none' });
+                that.goBack();
             })
             .catch(function () {
                 // 错误 toast 由 utils/request.js 统一处理
@@ -313,5 +316,10 @@ Page({
         } else {
             wx.switchTab({ url: '/pages/profile/profile' });
         }
+    },
+
+    // 编辑个人资料入口：goal.wxml:103 的资料入口卡绑定此方法，跳到「我的」页内联编辑弹层
+    goProfile() {
+        wx.switchTab({ url: '/pages/profile/profile' });
     },
 });

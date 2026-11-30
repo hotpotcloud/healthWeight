@@ -40,6 +40,9 @@ function buildCalendar(year, month, checkedMap, todayIso) {
         if (iso === todayIso) {
             cls += ' chk-cell-today';
         }
+        if (iso > todayIso) {
+            cls += ' chk-cell-future';
+        }
         cells.push({ key: 'd' + d, day: String(d), cls: cls });
     }
     return cells;
@@ -80,6 +83,8 @@ Page({
         submitText: '今天打卡 ✓',
         submitCls: 'btn btn-primary btn-block',
 
+        medalText: '一路攒下的小勋章，看看解锁了哪些',
+
         history: [],
     },
 
@@ -118,6 +123,8 @@ Page({
             })
             .then(function (res) {
                 that.applyData(res || {});
+                // 成就入口卡徽章数单独容错，失败不阻塞打卡页
+                that.loadMedal();
             })
             .catch(function () {
                 // 错误 toast 由 utils/request.js 统一处理
@@ -195,6 +202,20 @@ Page({
 
         this.setData(patch);
         this.renderCalendar();
+    },
+
+    // 成就墙入口卡的解锁数：独立请求、静默失败，成功后更新入口文案
+    loadMedal() {
+        const that = this;
+        api.listAchievements().then(function (res) {
+            const total = Number(res && res.total) || 0;
+            const unlocked = Number(res && res.unlocked_count) || 0;
+            if (total > 0) {
+                that.setData({ medalText: '已解锁 ' + unlocked + ' / ' + total + ' 枚小勋章 ✨' });
+            }
+        }).catch(function () {
+            // 静默回退：入口卡保持默认引导文案
+        });
     },
 
     renderCalendar() {

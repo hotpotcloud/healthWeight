@@ -46,7 +46,8 @@ Page({
 
         avatarEmoji: '🌿',
         nicknameText: '朋友',
-        joinText: '加入 1 天',
+        joinText: '已陪伴 1 天',
+        genderLabels: fmt.GENDER_LABELS,
         statList: [],
         menuList: MENU,
 
@@ -55,6 +56,7 @@ Page({
         editNickname: '',
         editHeight: '',
         editEmoji: '🌿',
+        editGenderIndex: 0,
         emojiList: emojiListFor('🌿'),
         submitting: false,
         submitText: '存起来 ✨',
@@ -80,6 +82,7 @@ Page({
     loadData() {
         const that = this;
         let me = null;
+        let planData = null;
         this.setData({ isLoading: true, isError: false, isReady: false });
         auth.ensureLogin()
             .then(function () {
@@ -90,7 +93,14 @@ Page({
                 return api.todayPlan();
             })
             .then(function (plan) {
-                that.applyData(me, plan);
+                planData = plan || {};
+                // 累计打卡次数不在 /plans/today 返回里，单独轻量取一次，失败不阻断整页
+                return api.listCheckins({ limit: 1 }).catch(function () {
+                    return null;
+                });
+            })
+            .then(function (checkinStats) {
+                that.applyData(me, planData, checkinStats || {});
             })
             .catch(function () {
                 // 错误 toast 由 utils/request.js 统一处理
@@ -102,16 +112,15 @@ Page({
     },
 
     // 统一渲染出口：加入天数、4 宫格数值与文案都在此算好
-    applyData(user, plan) {
+    applyData(user, plan, checkinStats) {
         const u = user || {};
         const p = plan || {};
-        const gp = p.goal_progress || {};
-        const pct = Math.max(0, Math.min(100, Math.round(Number(gp.percent) || 0)));
+        const c = checkinStats || {};
         const statList = [
             { id: 'streak', value: String(Number(p.streak) || 0), label: '连续打卡 (天)' },
-            { id: 'ach', value: String(Number(p.unlocked_achievement_count) || 0), label: '已解锁成就' },
+            { id: 'total', value: String(Number(c.total) || 0), label: '累计打卡 (次)' },
+            { id: 'ach', value: String(Number(p.unlocked_achievement_count) || 0), label: '已解锁徽章' },
             { id: 'fav', value: String(Number(p.favorite_count) || 0), label: '收藏食谱' },
-            { id: 'goal', value: pct + '%', label: '目标完成度' },
         ];
         const nickname = fmt.safeString(u.nickname).trim();
         this._user = u;
@@ -121,7 +130,7 @@ Page({
             isReady: true,
             avatarEmoji: fmt.safeString(u.avatar_emoji).trim() || '🌿',
             nicknameText: nickname || '还没起名字',
-            joinText: '加入 ' + joinDays(u.created_at) + ' 天',
+            joinText: '已陪伴 ' + joinDays(u.created_at) + ' 天',
             statList: statList,
         });
     },
@@ -148,12 +157,14 @@ Page({
     openEdit() {
         const u = this._user || {};
         const emoji = fmt.safeString(u.avatar_emoji).trim() || '🌿';
+        const genderIndex = fmt.GENDER_VALUES.indexOf(fmt.safeString(u.gender));
         this.setData({
             showEdit: true,
             editNickname: fmt.safeString(u.nickname),
             editHeight: (u.height_cm === null || u.height_cm === undefined) ? '' : String(u.height_cm),
             editEmoji: emoji,
             emojiList: emojiListFor(emoji),
+            editGenderIndex: genderIndex >= 0 ? genderIndex : 0,
             submitting: false,
             submitText: '存起来 ✨',
         });
@@ -173,6 +184,10 @@ Page({
         this.setData({ editHeight: event.detail.value });
     },
 
+    onEditGender(event) {
+        this.setData({ editGenderIndex: Number(event.detail.value) });
+    },
+
     selectEmoji(event) {
         const value = event.currentTarget.dataset.value;
         this.setData({ editEmoji: value, emojiList: emojiListFor(value) });
@@ -189,7 +204,11 @@ Page({
             wx.showToast({ title: '给自己起个名字吧 🌿', icon: 'none' });
             return;
         }
-        const payload = { nickname: nickname, avatar_emoji: this.data.editEmoji };
+        const payload = {
+            nickname: nickname,
+            avatar_emoji: this.data.editEmoji,
+            gender: fmt.GENDER_VALUES[this.data.editGenderIndex] || 'unknown',
+        };
         if (heightStr !== '') {
             const height = Number(heightStr);
             if (isNaN(height) || height < 50 || height > 250) {
@@ -223,6 +242,7 @@ Page({
     },
 
     confirmLogout() {
+        const that = this;
         wx.showModal({
             title: '要走了吗？',
             content: '下次见，记得好好吃饭 🌿',
@@ -233,7 +253,16 @@ Page({
                     return;
                 }
                 auth.logout();
-                wx.reLaunch({ url: '/pages/index/index' });
+                // 退出后立刻重新登录并刷新本页数据（开发模式下同一 code 映射同一模拟用户）
+                auth.ensureLogin()
+                    .then(function () {
+                        wx.showToast({ title: '重新登录好啦 ✨', icon: 'none' });
+                        that.loadData();
+                    })
+                    .catch(function () {
+                        // 登录失败提示由 utils/request.js 统一处理
+                        that.setData({ isLoading: false, isError: true, isReady: false });
+                    });
             },
         });
     },
