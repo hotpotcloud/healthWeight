@@ -92,6 +92,13 @@
             </view>
 
             <view class="form-item">
+                <text class="form-label">性别</text>
+                <picker mode="selector" range="{{genderLabels}}" value="{{editGenderIndex}}" bindchange="onEditGender">
+                    <view class="picker-value">{{genderLabels[editGenderIndex]}}</view>
+                </picker>
+            </view>
+
+            <view class="form-item">
                 <text class="form-label">身高（cm）</text>
                 <input class="form-input" type="digit" value="{{editHeight}}" placeholder="大概就好，例如 165" bindinput="onEditHeight" />
             </view>
