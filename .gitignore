@@ -1,0 +1,32 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+*.db
+*.sqlite3
+*.sqlite3-journal
+
+# ---------- Node / 前端 ----------
+node_modules/
+dist/
+.vite/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ---------- 微信小程序 ----------
+miniprogram/project.private.config.json
+miniprogram/.workbuddy/
+
+# ---------- IDE / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

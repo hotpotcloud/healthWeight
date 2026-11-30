@@ -1,0 +1,9 @@
+{
+  "desc": "healthWeight 减重陪伴打卡小程序站点地图",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

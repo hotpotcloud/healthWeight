@@ -1,0 +1,55 @@
+<view class="page">
+
+    <view class="segment">
+        <view class="segment-item {{segment === 'recipe' ? 'active' : ''}}" data-segment="recipe" bindtap="switchSegment">🍱 食谱</view>
+        <view class="segment-item {{segment === 'exercise' ? 'active' : ''}}" data-segment="exercise" bindtap="switchSegment">🏃 运动</view>
+    </view>
+
+    <view class="cat-row">
+        <view class="cat-item {{activeCat === item.value ? 'active' : ''}}" wx:for="{{catList}}" wx:key="value" data-value="{{item.value}}" bindtap="switchCat">{{item.emoji}} {{item.label}}</view>
+    </view>
+
+    <block wx:if="{{viewState === 'loading'}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在加载内容</text>
+            <text class="state-desc">稍等一下，马上就好</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'error'}}">
+        <view class="state-card">
+            <text class="state-emoji">⚠️</text>
+            <text class="state-title">加载失败</text>
+            <text class="state-desc">请检查网络或后端服务后重试</text>
+            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'empty'}}">
+        <view class="state-card">
+            <text class="state-emoji">🍃</text>
+            <text class="state-title">这个分类暂时没有内容</text>
+            <text class="state-desc">换个分类看看，或下拉刷新试试</text>
+            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="card">
+            <view class="section-head">
+                <text class="section-title">{{segmentTitle}}</text>
+                <text class="section-sub">共 {{total}} 条</text>
+            </view>
+            <view class="list-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="goDetail">
+                <text class="emoji list-emoji">{{item.emoji}}</text>
+                <view class="list-main">
+                    <view class="list-title">{{item.title}}</view>
+                    <view class="list-desc">{{item.metaText}}</view>
+                    <view class="list-desc green">{{item.hintText}}</view>
+                </view>
+                <text class="badge">{{item.categoryText}}</text>
+            </view>
+        </view>
+    </block>
+</view>

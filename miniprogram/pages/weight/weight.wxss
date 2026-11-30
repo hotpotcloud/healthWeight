@@ -1,0 +1,56 @@
+.trend-change {
+    font-size: 32rpx;
+}
+
+.chart-scroll {
+    width: 100%;
+    white-space: nowrap;
+}
+
+.chart {
+    display: flex;
+    min-width: 100%;
+    align-items: flex-end;
+    padding: 8rpx 0 4rpx;
+}
+
+.chart-col {
+    box-sizing: border-box;
+    display: flex;
+    min-width: 96rpx;
+    padding: 0 6rpx;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart-value {
+    margin-bottom: 8rpx;
+    color: #16a34a;
+    font-size: 20rpx;
+    white-space: nowrap;
+}
+
+.chart-track {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 200rpx;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 12rpx;
+    background: #f7f9fb;
+}
+
+.chart-bar {
+    width: 56%;
+    min-height: 8rpx;
+    border-radius: 10rpx 10rpx 0 0;
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+}
+
+.chart-label {
+    margin-top: 10rpx;
+    color: #94a3b8;
+    font-size: 20rpx;
+    white-space: nowrap;
+}

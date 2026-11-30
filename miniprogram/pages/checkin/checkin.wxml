@@ -1,0 +1,89 @@
+<view class="page">
+
+    <block wx:if="{{viewState === 'loading'}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在加载打卡记录</text>
+            <text class="state-desc">稍等一下，马上就好</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'error'}}">
+        <view class="state-card">
+            <text class="state-emoji">⚠️</text>
+            <text class="state-title">加载失败</text>
+            <text class="state-desc">请检查网络或后端服务后重试</text>
+            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view wx:if="{{viewState === 'empty'}}" class="card">
+            <text class="h3">🌱 还没有打卡记录</text>
+            <text class="text-sm muted">完成下面这张表，开启第一次打卡吧</text>
+        </view>
+
+        <view class="card">
+            <view class="stat-grid">
+                <view class="stat-cell">
+                    <text class="stat-value">{{streak}}</text>
+                    <text class="stat-label">连续打卡 (天)</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value">{{total}}</text>
+                    <text class="stat-label">累计打卡 (次)</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value">{{todayChecked ? '已打卡' : '未打卡'}}</text>
+                    <text class="stat-label">今日状态</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card">
+            <view class="section-head">
+                <text class="section-title">今日打卡</text>
+                <text class="section-sub">{{form.date}}</text>
+            </view>
+            <view class="form-item">
+                <text class="form-label">今天心情怎么样</text>
+                <view class="mood-row">
+                    <view class="mood-item {{form.mood === item.value ? 'active' : ''}}" wx:for="{{moodList}}" wx:key="value" data-value="{{item.value}}" bindtap="selectMood">
+                        <text class="mood-emoji">{{item.emoji}}</text>
+                        <text class="mood-label">{{item.label}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="form-item">
+                <text class="form-label">今日体重（选填，kg）</text>
+                <input class="form-input" type="digit" placeholder="例如 62.5" value="{{form.weight}}" bindinput="onWeightInput" />
+            </view>
+            <view class="form-item">
+                <text class="form-label">饮食备注（选填）</text>
+                <input class="form-input" placeholder="例如 按食谱吃了三餐" value="{{form.dietNote}}" bindinput="onDietInput" />
+            </view>
+            <view class="form-item">
+                <text class="form-label">运动备注（选填）</text>
+                <input class="form-input" placeholder="例如 快走 30 分钟" value="{{form.exerciseNote}}" bindinput="onExerciseInput" />
+            </view>
+            <button class="btn btn-primary btn-block {{submitting ? 'btn-dim' : ''}}" disabled="{{submitting}}" bindtap="submitCheckin">{{submitting ? '提交中...' : '完成打卡'}}</button>
+        </view>
+
+        <view class="card">
+            <view class="section-head">
+                <text class="section-title">打卡历史</text>
+                <text class="section-sub">共 {{total}} 条</text>
+            </view>
+            <view class="list-item checkin-item" wx:for="{{list}}" wx:key="id">
+                <view class="list-main">
+                    <view class="list-title">{{item.moodEmoji}} {{item.moodText}} · {{item.dateText}}</view>
+                    <view class="list-desc">体重：{{item.weightText}}</view>
+                    <view wx:if="{{item.dietNote !== ''}}" class="list-desc">饮食：{{item.dietNote}}</view>
+                    <view wx:if="{{item.exerciseNote !== ''}}" class="list-desc">运动：{{item.exerciseNote}}</view>
+                </view>
+                <button class="btn btn-danger btn-sm" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
+            </view>
+            <view wx:if="{{list.length === 0}}" class="empty-hint">还没有打卡记录</view>
+        </view>
+    </block>
+</view>

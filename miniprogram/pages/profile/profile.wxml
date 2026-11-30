@@ -1,0 +1,80 @@
+<view class="page">
+
+    <block wx:if="{{viewState === 'loading'}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在加载个人资料</text>
+            <text class="state-desc">稍等一下，马上就好</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'error'}}">
+        <view class="state-card">
+            <text class="state-emoji">⚠️</text>
+            <text class="state-title">加载失败</text>
+            <text class="state-desc">请检查网络或后端服务后重试</text>
+            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view wx:if="{{viewState === 'empty'}}" class="card">
+            <text class="h3">🌱 还没有个人资料</text>
+            <text class="text-sm muted">在下方填写资料并保存吧</text>
+        </view>
+
+        <view class="card profile-head">
+            <text class="profile-avatar">🌿</text>
+            <view class="flex-1 profile-info">
+                <text class="h2">{{nicknameText}}</text>
+                <text class="text-sm sub profile-line">{{genderText}} · 身高 {{heightText}} · 目标 {{targetText}} kg</text>
+                <text class="text-xs muted profile-line">加入于 {{createdAtText}}</text>
+            </view>
+        </view>
+
+        <view class="card">
+            <text class="section-title">打卡统计</text>
+            <view class="stat-grid profile-stats">
+                <view class="stat-cell">
+                    <text class="stat-value">{{streak}}</text>
+                    <text class="stat-label">连续打卡 (天)</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value">{{total}}</text>
+                    <text class="stat-label">累计打卡 (次)</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value profile-today">{{todayChecked ? '已打卡' : '未打卡'}}</text>
+                    <text class="stat-label">今日状态</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card">
+            <text class="section-title">编辑资料</text>
+            <view class="form-item">
+                <text class="form-label">昵称</text>
+                <input class="form-input" placeholder="给自己起个名字" value="{{form.nickname}}" bindinput="onNicknameInput" />
+            </view>
+            <view class="form-item">
+                <text class="form-label">性别</text>
+                <picker mode="selector" range="{{genderLabels}}" value="{{genderIndex}}" bindchange="onGenderChange">
+                    <view class="picker-value">{{genderLabels[genderIndex]}}</view>
+                </picker>
+            </view>
+            <view class="form-item">
+                <text class="form-label">身高 (cm)</text>
+                <input class="form-input" type="digit" placeholder="例如 165" value="{{form.heightCm}}" bindinput="onHeightInput" />
+            </view>
+            <view class="form-item">
+                <text class="form-label">目标体重 (kg)</text>
+                <input class="form-input" type="digit" placeholder="例如 55" value="{{form.targetWeightKg}}" bindinput="onTargetInput" />
+            </view>
+            <button class="btn btn-primary btn-block {{submitting ? 'btn-dim' : ''}}" disabled="{{submitting}}" bindtap="submitProfile">{{submitting ? '保存中...' : '保存资料'}}</button>
+        </view>
+
+        <view class="card card-flat">
+            <button class="btn btn-ghost btn-block" bindtap="confirmLogout">退出登录</button>
+        </view>
+    </block>
+</view>

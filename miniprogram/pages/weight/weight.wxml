@@ -1,0 +1,101 @@
+<view class="page">
+
+    <block wx:if="{{viewState === 'loading'}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在加载体重数据</text>
+            <text class="state-desc">稍等一下，马上就好</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'error'}}">
+        <view class="state-card">
+            <text class="state-emoji">⚠️</text>
+            <text class="state-title">加载失败</text>
+            <text class="state-desc">请检查网络或后端服务后重试</text>
+            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view wx:if="{{viewState === 'empty'}}" class="card">
+            <text class="h3">🌱 还没有体重记录</text>
+            <text class="text-sm muted">在下方记录第一次体重，趋势图就会出现啦</text>
+        </view>
+
+        <view class="card">
+            <view class="section-head">
+                <text class="section-title">体重趋势</text>
+                <text class="section-sub">近 30 天</text>
+            </view>
+            <view class="stat-grid">
+                <view class="stat-cell">
+                    <text class="stat-value">{{startText}}</text>
+                    <text class="stat-label">起始 (kg)</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value">{{latestText}}</text>
+                    <text class="stat-label">最新 (kg)</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value trend-change">{{changeText}}</text>
+                    <text class="stat-label">变化</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value">{{targetText}}</text>
+                    <text class="stat-label">目标 (kg)</text>
+                </view>
+            </view>
+            <view class="divider"></view>
+            <scroll-view wx:if="{{hasBars}}" scroll-x class="chart-scroll">
+                <view class="chart">
+                    <view class="chart-col" wx:for="{{bars}}" wx:key="id" style="width: {{item.barWidth}}%;">
+                        <text class="chart-value">{{item.valueText}}</text>
+                        <view class="chart-track">
+                            <view class="chart-bar" style="height: {{item.heightPercent}}%;"></view>
+                        </view>
+                        <text class="chart-label">{{item.dateLabel}}</text>
+                    </view>
+                </view>
+            </scroll-view>
+            <view wx:else class="empty-hint">暂无趋势数据，先记录一次体重吧</view>
+        </view>
+
+        <view class="card">
+            <view class="section-head">
+                <text class="section-title">记录体重</text>
+                <text class="section-sub">同一天重复提交会覆盖</text>
+            </view>
+            <view class="form-item">
+                <text class="form-label">体重 (kg)</text>
+                <input class="form-input" type="digit" placeholder="例如 62.5" value="{{form.weight}}" bindinput="onWeightInput" />
+            </view>
+            <view class="form-item">
+                <text class="form-label">记录日期</text>
+                <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+                    <view class="picker-value">{{form.date}}</view>
+                </picker>
+            </view>
+            <view class="form-item">
+                <text class="form-label">备注（选填）</text>
+                <input class="form-input" placeholder="例如 晨起空腹" value="{{form.note}}" bindinput="onNoteInput" />
+            </view>
+            <button class="btn btn-primary btn-block {{submitting ? 'btn-dim' : ''}}" disabled="{{submitting}}" bindtap="submitWeight">{{submitting ? '提交中...' : '保存记录'}}</button>
+        </view>
+
+        <view class="card">
+            <view class="section-head">
+                <text class="section-title">历史记录</text>
+                <text class="section-sub">共 {{total}} 条</text>
+            </view>
+            <view class="list-item" wx:for="{{list}}" wx:key="id">
+                <view class="list-main">
+                    <view class="list-title">{{item.weightText}} kg</view>
+                    <view class="list-desc">{{item.dateText}} · {{item.noteText}}</view>
+                </view>
+                <button class="btn btn-danger btn-sm" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
+            </view>
+            <view wx:if="{{list.length === 0}}" class="empty-hint">还没有体重记录</view>
+        </view>
+    </block>
+</view>

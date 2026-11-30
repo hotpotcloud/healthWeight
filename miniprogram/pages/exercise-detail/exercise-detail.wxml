@@ -1,0 +1,71 @@
+<view class="page">
+
+    <block wx:if="{{viewState === 'loading'}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在加载运动详情</text>
+            <text class="state-desc">稍等一下，马上就好</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'error'}}">
+        <view class="state-card">
+            <text class="state-emoji">⚠️</text>
+            <text class="state-title">加载失败</text>
+            <text class="state-desc">运动可能不存在，或网络异常，请重试</text>
+            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+        </view>
+    </block>
+
+    <block wx:elif="{{viewState === 'empty'}}">
+        <view class="state-card">
+            <text class="state-emoji">🏃</text>
+            <text class="state-title">没有找到这个运动</text>
+            <text class="state-desc">返回列表看看其他推荐吧</text>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="card detail-hero">
+            <text class="detail-emoji">{{emoji}}</text>
+            <text class="h1">{{title}}</text>
+            <text class="text-sm sub detail-sub">{{categoryText}} · {{intensityText}}</text>
+            <view class="tag-row">
+                <text class="tag tag-green">{{categoryText}}</text>
+                <text class="tag">{{intensityText}}</text>
+            </view>
+        </view>
+
+        <view class="card">
+            <text class="section-title">训练信息</text>
+            <view class="stat-grid nutrition-grid">
+                <view class="stat-cell">
+                    <text class="stat-value nutrition-value">{{intensityText}}</text>
+                    <text class="stat-label">强度</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value nutrition-value">{{durationText}}</text>
+                    <text class="stat-label">时长</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value nutrition-value">{{caloriesText}}</text>
+                    <text class="stat-label">预计消耗</text>
+                </view>
+            </view>
+        </view>
+
+        <view wx:if="{{hasDescription}}" class="card">
+            <text class="section-title">动作说明</text>
+            <text class="text-md sub tips-text">{{description}}</text>
+        </view>
+
+        <view class="card">
+            <text class="section-title">动作要点</text>
+            <view class="line-item" wx:for="{{keyPoints}}" wx:key="id">
+                <text class="line-index">{{index + 1}}</text>
+                <text class="line-text">{{item.text}}</text>
+            </view>
+            <view wx:if="{{keyPoints.length === 0}}" class="empty-hint">暂无动作要点</view>
+        </view>
+    </block>
+</view>

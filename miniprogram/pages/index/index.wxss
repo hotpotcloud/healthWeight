@@ -1,0 +1,91 @@
+.hero {
+    display: flex;
+    flex-direction: column;
+    margin: 12rpx 8rpx 32rpx;
+}
+
+.hero-greeting {
+    font-size: 44rpx;
+    font-weight: 700;
+}
+
+.hero-date {
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    color: #64748b;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #16a34a, #4ade80);
+}
+
+.hero-card .stat-value {
+    color: #ffffff;
+}
+
+.hero-card .stat-label {
+    color: #e8f6ed;
+}
+
+.hero-arrow {
+    padding: 0 20rpx;
+    color: #ffffff;
+    font-size: 40rpx;
+}
+
+.checkin-tip {
+    margin-top: 10rpx;
+}
+
+.checkin-btn {
+    margin-top: 28rpx;
+}
+
+.meal-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.meal-item {
+    box-sizing: border-box;
+    display: flex;
+    width: 48%;
+    margin: 0 4% 20rpx 0;
+    padding: 20rpx;
+    flex-direction: column;
+    border-radius: 16rpx;
+    background: #f7f9fb;
+}
+
+.meal-item.no-margin {
+    margin-right: 0;
+}
+
+.meal-emoji {
+    font-size: 40rpx;
+    line-height: 1.2;
+}
+
+.meal-label {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.meal-title {
+    margin-top: 6rpx;
+    font-size: 27rpx;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.meal-cal {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #94a3b8;
+}
+
+.list-emoji {
+    margin-right: 20rpx;
+}
