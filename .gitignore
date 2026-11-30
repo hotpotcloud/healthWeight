@@ -30,3 +30,6 @@ miniprogram/.workbuddy/
 .idea/
 .DS_Store
 Thumbs.db
+
+# ---------- WorkBuddy 项目级工作数据（非交付物） ----------
+.workbuddy/
