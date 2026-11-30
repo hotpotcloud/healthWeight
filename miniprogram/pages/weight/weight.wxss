@@ -1,56 +1,344 @@
-.trend-change {
-    font-size: 32rpx;
+/* 体重趋势 · 页面私有样式（wgt- 前缀，全局类见 app.wxss） */
+
+.wgt-page {
+    padding-top: 40rpx;
 }
 
-.chart-scroll {
+.wgt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.wgt-title {
+    display: block;
+}
+
+.wgt-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.wgt-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(14, 159, 110, 0.10);
+}
+
+/* ---------- 顶部大数字 ---------- */
+.wgt-hero {
+    padding-bottom: 24rpx;
+}
+
+.wgt-hero-num {
+    align-items: baseline;
+    margin-top: 8rpx;
+}
+
+.wgt-hero-value {
+    color: #0E9F6E;
+}
+
+.wgt-hero-unit {
+    margin-left: 16rpx;
+}
+
+.wgt-hero-pill-row {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.wgt-hero-pill-row .pill {
+    margin-right: 16rpx;
+}
+
+/* 减重绿 / 上升暖橙 / 中性灰，不用股票涨跌色 */
+.wgt-pill-down {
+    background: #E4F5EC;
+    color: #0E9F6E;
+}
+
+.wgt-pill-up {
+    background: #FFF0E9;
+    color: #F97346;
+}
+
+.wgt-pill-neutral {
+    background: #F1F5F3;
+    color: #7C8F86;
+}
+
+.wgt-hero-hint {
+    display: block;
+    margin-top: 20rpx;
+}
+
+.wgt-report-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24rpx;
+    padding: 22rpx 24rpx;
+    border-radius: 20rpx;
+    background: #F3F9F5;
+}
+
+.wgt-report-text {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #0E9F6E;
+}
+
+.wgt-report-arrow {
+    font-size: 34rpx;
+    color: #7C8F86;
+}
+
+/* ---------- 时间范围与图表 ---------- */
+.wgt-segment {
+    margin-top: 0;
+}
+
+.wgt-card {
+    padding-bottom: 24rpx;
+}
+
+.wgt-chart-wrap {
+    height: 360rpx;
+}
+
+.wgt-canvas {
+    display: block;
     width: 100%;
-    white-space: nowrap;
+    height: 360rpx;
 }
 
-.chart {
-    display: flex;
-    min-width: 100%;
-    align-items: flex-end;
-    padding: 8rpx 0 4rpx;
-}
-
-.chart-col {
+.wgt-chart-empty {
     box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     display: flex;
-    min-width: 96rpx;
-    padding: 0 6rpx;
     flex-direction: column;
     align-items: center;
-}
-
-.chart-value {
-    margin-bottom: 8rpx;
-    color: #16a34a;
-    font-size: 20rpx;
-    white-space: nowrap;
-}
-
-.chart-track {
-    box-sizing: border-box;
-    display: flex;
-    width: 100%;
-    height: 200rpx;
-    align-items: flex-end;
     justify-content: center;
-    border-radius: 12rpx;
-    background: #f7f9fb;
+    padding: 0 48rpx;
+    text-align: center;
+    border-radius: 20rpx;
+    background: rgba(255, 255, 255, 0.94);
 }
 
-.chart-bar {
-    width: 56%;
-    min-height: 8rpx;
-    border-radius: 10rpx 10rpx 0 0;
-    background: linear-gradient(180deg, #4ade80, #16a34a);
+.wgt-chart-empty-emoji {
+    margin-bottom: 16rpx;
+    font-size: 64rpx;
 }
 
-.chart-label {
-    margin-top: 10rpx;
-    color: #94a3b8;
-    font-size: 20rpx;
+.wgt-chart-legend {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.wgt-legend-item {
+    display: flex;
+    align-items: center;
+    margin-right: 32rpx;
+}
+
+.wgt-legend-line {
+    width: 32rpx;
+    height: 6rpx;
+    margin-right: 10rpx;
+    border-radius: 999rpx;
+    background: #0E9F6E;
+}
+
+.wgt-legend-dash {
+    width: 32rpx;
+    height: 0;
+    margin-right: 10rpx;
+    border-top: 3rpx dashed #F97346;
+}
+
+/* ---------- 目标进度 ---------- */
+.wgt-goal-head {
+    margin-bottom: 14rpx;
+}
+
+.wgt-goal-track {
+    height: 18rpx;
+    background: #E7EFEA;
+}
+
+.wgt-goal-fill {
+    background: linear-gradient(90deg, #10B981, #34D399);
+}
+
+.wgt-goal-grid {
+    margin-top: 28rpx;
+}
+
+.wgt-goal-stat {
+    font-size: 26rpx;
+    line-height: 1.35;
+    color: #14261F;
+}
+
+.wgt-goal-hint {
+    margin-top: 24rpx;
+    padding: 18rpx 24rpx;
+    text-align: center;
+    border-radius: 20rpx;
+    background: #F3F9F5;
+}
+
+/* ---------- 记录列表 ---------- */
+.wgt-record {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
+}
+
+.wgt-record:last-child {
+    border-bottom: none;
+}
+
+.wgt-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60rpx;
+    height: 60rpx;
+    flex-shrink: 0;
+    margin-right: 20rpx;
+    font-size: 28rpx;
+    font-weight: 700;
+    border-radius: 20rpx;
+}
+
+.wgt-arrow-down {
+    background: #E4F5EC;
+    color: #0E9F6E;
+}
+
+.wgt-arrow-up {
+    background: #FFF0E9;
+    color: #F97346;
+}
+
+.wgt-arrow-flat {
+    background: #F1F5F3;
+    color: #7C8F86;
+}
+
+.wgt-arrow-first {
+    background: #F0EDFF;
+    color: #8B7CF6;
+    font-size: 26rpx;
+}
+
+.wgt-record-main {
+    min-width: 0;
+}
+
+.wgt-record-weight {
+    display: block;
+}
+
+.wgt-record-date {
+    display: block;
+    margin-top: 6rpx;
+}
+
+.wgt-record-note {
+    display: block;
+    margin-top: 4rpx;
+    overflow: hidden;
     white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wgt-del-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48rpx;
+    height: 48rpx;
+    min-width: 48rpx;
+    margin-left: 16rpx;
+    padding: 0;
+    font-size: 24rpx;
+    line-height: 1;
+    color: #EF6461;
+    border-radius: 50%;
+    background: #FDEDEA;
+}
+
+/* ---------- 悬浮按钮与表单弹层 ---------- */
+.wgt-fab {
+    position: fixed;
+    right: 32rpx;
+    bottom: 36rpx;
+    left: 32rpx;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 92rpx;
+    border-radius: 999rpx;
+    background: linear-gradient(90deg, #10B981, #34D399);
+    box-shadow: 0 12rpx 28rpx rgba(16, 185, 129, 0.32);
+}
+
+.wgt-fab-text {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.wgt-mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    background: rgba(20, 38, 31, 0.42);
+}
+
+.wgt-sheet {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 40rpx 32rpx 48rpx;
+    border-radius: 40rpx 40rpx 0 0;
+    background: #FFFFFF;
+    animation: wgtSheetIn 0.28s ease-out both;
+}
+
+@keyframes wgtSheetIn {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.wgt-sheet-head {
+    margin-bottom: 32rpx;
+}
+
+.wgt-sheet-head .h2 {
+    display: block;
+}
+
+.wgt-sheet-head .t-sm {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.wgt-sheet-cancel {
+    margin-top: 16rpx;
 }

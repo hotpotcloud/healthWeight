@@ -1,3 +1,170 @@
-.list-emoji {
+/* 食谱与运动 · 页面私有样式（rcp- 前缀，全局类见 app.wxss） */
+
+.rcp-page {
+    padding-top: 40rpx;
+}
+
+.rcp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.rcp-title {
+    display: block;
+}
+
+.rcp-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.rcp-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(14, 159, 110, 0.10);
+}
+
+.rcp-search {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 88rpx;
+    margin-bottom: 24rpx;
+    padding: 0 28rpx;
+    border-radius: 999rpx;
+    background: #FFFFFF;
+    border: 2rpx solid #E7EFEA;
+    box-shadow: 0 8rpx 24rpx rgba(20, 60, 45, 0.05);
+}
+
+.rcp-search-icon {
+    margin-right: 16rpx;
+    font-size: 30rpx;
+}
+
+.rcp-search-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 28rpx;
+    color: #14261F;
+}
+
+.rcp-search-ph {
+    color: #A8B8B0;
+}
+
+.rcp-search-clear {
+    width: 44rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #7C8F86;
+    border-radius: 50%;
+    background: #F1F5F3;
+}
+
+.rcp-filter {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24rpx;
+}
+
+.rcp-fav-chip {
+    padding: 12rpx 24rpx;
+    font-size: 24rpx;
+    color: #7C8F86;
+    border-radius: 999rpx;
+    background: #FFFFFF;
+    border: 2rpx solid #E7EFEA;
+}
+
+.rcp-fav-chip-on {
+    font-weight: 600;
+    color: #0E9F6E;
+    background: #E4F5EC;
+    border-color: transparent;
+}
+
+.rcp-filter-count {
+    flex: 1;
     margin-right: 20rpx;
+    text-align: right;
+    font-size: 24rpx;
+    color: #7C8F86;
+}
+
+.rcp-all-btn {
+    padding: 12rpx 28rpx;
+    font-size: 24rpx;
+    line-height: 1.4;
+    color: #0E9F6E;
+    background: #E9F6EF;
+    border-radius: 999rpx;
+}
+
+.rcp-sec-head {
+    margin-bottom: 20rpx;
+}
+
+.rcp-card {
+    display: flex;
+    align-items: center;
+    padding: 28rpx;
+}
+
+.rcp-card-icon {
+    margin-right: 24rpx;
+}
+
+.rcp-card-main {
+    min-width: 0;
+}
+
+.rcp-card-title {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rcp-card-desc {
+    display: block;
+    margin-top: 8rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rcp-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 16rpx;
+}
+
+.rcp-pill-row .pill {
+    margin-right: 12rpx;
+}
+
+.rcp-fav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68rpx;
+    height: 68rpx;
+    min-width: 68rpx;
+    margin-left: 12rpx;
+    padding: 0;
+    font-size: 32rpx;
+    line-height: 1;
+    color: #F97346;
+    background: #FFF4F1;
+    border-radius: 50%;
+}
+
+.rcp-arrow {
+    margin-left: 12rpx;
+    font-size: 34rpx;
+    color: #9AA9A2;
 }

@@ -1,78 +1,169 @@
-.detail-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+/* 食谱详情 · 页面私有样式（rdt- 前缀，全局类见 app.wxss） */
+
+.rdt-page {
+    padding-top: 40rpx;
+    padding-bottom: 280rpx;
 }
 
-.detail-emoji {
-    font-size: 96rpx;
-    line-height: 1.2;
+.rdt-hero {
+    position: relative;
 }
 
-.detail-sub {
+.rdt-hero-top {
+    position: relative;
+}
+
+.rdt-hero-emoji {
+    width: 120rpx;
+    height: 120rpx;
+    font-size: 64rpx;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.rdt-hero-pill {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.rdt-hero-title {
+    display: block;
+    position: relative;
+    margin-top: 28rpx;
+}
+
+.rdt-hero-cal {
+    position: relative;
+    align-items: baseline;
     margin-top: 12rpx;
 }
 
-.tag-row {
+.rdt-hero-unit {
+    margin-left: 16rpx;
+    opacity: 0.9;
+}
+
+.rdt-tag-row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 24rpx;
+    position: relative;
+    margin-top: 20rpx;
 }
 
-.nutrition-grid {
-    margin-top: 24rpx;
+.rdt-tag-row .pill {
+    margin: 0 12rpx 8rpx 0;
 }
 
-.nutrition-value {
-    font-size: 30rpx;
+.rdt-hero-tip {
+    display: block;
+    position: relative;
+    margin-top: 16rpx;
+    opacity: 0.9;
 }
 
-.line-item {
+.rdt-card {
+    padding-bottom: 20rpx;
+}
+
+.rdt-nut-row {
+    margin-bottom: 28rpx;
+}
+
+.rdt-nut-row:last-child {
+    margin-bottom: 8rpx;
+}
+
+.rdt-nut-head {
+    margin-bottom: 12rpx;
+}
+
+.rdt-nut-track {
+    height: 18rpx;
+    background: #EFF4F1;
+}
+
+.rdt-nut-fill {
+    height: 100%;
+    border-radius: 999rpx;
+}
+
+.rdt-line,
+.rdt-step {
     display: flex;
     align-items: flex-start;
-    padding: 16rpx 0;
-    border-bottom: 2rpx solid #f1f4f8;
+    padding: 18rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
 }
 
-.line-item:last-child {
+.rdt-line:last-child,
+.rdt-step:last-child {
     border-bottom: none;
 }
 
-.line-dot {
-    width: 32rpx;
-    color: #16a34a;
-    font-size: 28rpx;
-}
-
-.line-index {
-    box-sizing: border-box;
-    width: 40rpx;
-    height: 40rpx;
-    min-width: 40rpx;
-    margin-right: 16rpx;
-    line-height: 40rpx;
-    text-align: center;
+.rdt-line-dot {
+    width: 16rpx;
+    height: 16rpx;
+    min-width: 16rpx;
+    margin: 14rpx 20rpx 0 4rpx;
     border-radius: 50%;
-    background: #e8f6ed;
-    color: #16a34a;
-    font-size: 22rpx;
+    background: linear-gradient(135deg, #10B981, #34D399);
 }
 
-.line-text {
+.rdt-line-text,
+.rdt-step-text {
     flex: 1;
-    font-size: 27rpx;
+    min-width: 0;
     line-height: 1.6;
-    color: #334155;
 }
 
-.tips-card {
-    background: #f0fdf4;
+.rdt-step-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44rpx;
+    height: 44rpx;
+    min-width: 44rpx;
+    margin-right: 20rpx;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #FFFFFF;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10B981, #34D399);
 }
 
-.tips-text {
+.rdt-tips {
+    background: #EDF8F1;
+}
+
+.rdt-tips-title {
     display: block;
-    margin-top: 16rpx;
+}
+
+.rdt-tips-text {
+    display: block;
+    margin-top: 14rpx;
     line-height: 1.7;
+}
+
+.rdt-footer {
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+    background: rgba(245, 248, 246, 0.96);
+    border-top: 2rpx solid #E7EFEA;
+}
+
+.rdt-footer-ghost {
+    flex: 1;
+    margin-right: 16rpx;
+    font-size: 26rpx;
+}
+
+.rdt-footer-main {
+    flex: 1.2;
+    font-size: 28rpx;
 }

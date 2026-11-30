@@ -117,6 +117,68 @@ function statsOverview() {
     return request.get('/stats/overview');
 }
 
+// 10. 目标管理
+function getGoal() {
+    return request.get('/users/goal');
+}
+
+function updateGoal(data) {
+    return request.put('/users/goal', data);
+}
+
+// 11. 饮食记录
+function listDietRecords(query) {
+    return request.get('/diet-records', query);
+}
+
+function createDietRecord(data) {
+    return request.post('/diet-records', data);
+}
+
+function deleteDietRecord(id) {
+    return request.del('/diet-records/' + id);
+}
+
+// 12. 运动记录
+function listExerciseRecords(query) {
+    return request.get('/exercise-records', query);
+}
+
+function createExerciseRecord(data) {
+    return request.post('/exercise-records', data);
+}
+
+function deleteExerciseRecord(id) {
+    return request.del('/exercise-records/' + id);
+}
+
+// 13. 成就徽章
+function listAchievements() {
+    return request.get('/achievements');
+}
+
+// 14. 食谱收藏
+function listFavorites() {
+    return request.get('/favorites');
+}
+
+function listFavoriteIds() {
+    return request.get('/favorites/ids');
+}
+
+function addFavorite(data) {
+    return request.post('/favorites', data);
+}
+
+function removeFavorite(recipeId) {
+    return request.del('/favorites/' + recipeId);
+}
+
+// 15. 数据周报
+function weeklyReport(query) {
+    return request.get('/reports/weekly', query);
+}
+
 module.exports = {
     health: health,
     wxLogin: wxLogin,
@@ -144,4 +206,18 @@ module.exports = {
     deleteExercise: deleteExercise,
     todayPlan: todayPlan,
     statsOverview: statsOverview,
+    getGoal: getGoal,
+    updateGoal: updateGoal,
+    listDietRecords: listDietRecords,
+    createDietRecord: createDietRecord,
+    deleteDietRecord: deleteDietRecord,
+    listExerciseRecords: listExerciseRecords,
+    createExerciseRecord: createExerciseRecord,
+    deleteExerciseRecord: deleteExerciseRecord,
+    listAchievements: listAchievements,
+    listFavorites: listFavorites,
+    listFavoriteIds: listFavoriteIds,
+    addFavorite: addFavorite,
+    removeFavorite: removeFavorite,
+    weeklyReport: weeklyReport,
 };

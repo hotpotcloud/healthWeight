@@ -1,0 +1,162 @@
+/* 目标设定 · 页面私有样式（goal- 前缀，全局类见 app.wxss） */
+
+.goal-page {
+    padding-top: 40rpx;
+}
+
+.goal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.goal-title {
+    display: block;
+}
+
+.goal-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.goal-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(14, 159, 110, 0.10);
+}
+
+.goal-hero {
+    padding-bottom: 32rpx;
+}
+
+.goal-hero-tag {
+    position: relative;
+    display: block;
+    margin-bottom: 28rpx;
+    font-size: 24rpx;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.goal-ring-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.goal-ring {
+    width: 200rpx;
+    height: 200rpx;
+    margin-right: 32rpx;
+}
+
+.goal-ring-inner {
+    width: 156rpx;
+    height: 156rpx;
+    background: #FFFFFF;
+}
+
+.goal-pct {
+    font-size: 52rpx;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0E9F6E;
+}
+
+.goal-pct-label {
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    color: #7C8F86;
+}
+
+.goal-hero-stats {
+    min-width: 0;
+}
+
+.goal-hero-line {
+    display: block;
+    font-size: 26rpx;
+    line-height: 1.9;
+    color: #FFFFFF;
+}
+
+.goal-hero-summary {
+    position: relative;
+    margin-top: 24rpx;
+    padding: 14rpx 20rpx;
+    border-radius: 18rpx;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.goal-hero-summary-text {
+    font-size: 24rpx;
+    color: #FFFFFF;
+}
+
+.goal-hero-foot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20rpx;
+}
+
+.goal-hero-est {
+    flex: 1;
+    min-width: 0;
+    font-size: 24rpx;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.goal-days {
+    margin-left: 16rpx;
+    padding: 6rpx 18rpx;
+    font-size: 22rpx;
+    white-space: nowrap;
+    color: #FFFFFF;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.goal-form-card {
+    padding-bottom: 36rpx;
+}
+
+.goal-clear {
+    display: inline-block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #0E9F6E;
+}
+
+.goal-note {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 24rpx;
+    padding: 28rpx 32rpx;
+    border-radius: 28rpx;
+}
+
+.goal-note-emoji {
+    margin-right: 20rpx;
+    font-size: 44rpx;
+    line-height: 1.2;
+}
+
+.goal-note-title {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #3D534A;
+}
+
+.goal-note-desc {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    line-height: 1.6;
+    color: #7C8F86;
+}
+
+.goal-back {
+    margin-top: 8rpx;
+}

@@ -7,18 +7,34 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import __version__
 from .config import get_settings
-from .database import init_db
-from .routers import auth, checkins, exercises, plans, recipes, stats, weights
+from .database import SessionLocal, init_db
+from .routers import (
+    achievements,
+    auth,
+    checkins,
+    exercises,
+    favorites,
+    goal,
+    plans,
+    recipes,
+    records,
+    reports,
+    stats,
+    weights,
+)
 from .seed import ensure_admin
+from .services import ensure_achievements
 
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # 启动时建表并确保管理员账号存在（不自动写入示例业务数据）
+    # 启动时建表、迁移旧库 users 新列，并确保管理员与成就定义存在
     init_db()
     ensure_admin()
+    with SessionLocal() as db:
+        ensure_achievements(db)
     yield
 
 
@@ -54,5 +70,18 @@ def root():
     }
 
 
-for _module in (auth, weights, checkins, recipes, exercises, plans, stats):
+for _module in (
+    auth,
+    weights,
+    checkins,
+    recipes,
+    exercises,
+    plans,
+    stats,
+    goal,
+    records,
+    achievements,
+    favorites,
+    reports,
+):
     app.include_router(_module.router, prefix="/api")

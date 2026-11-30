@@ -141,10 +141,20 @@ if api_file.is_file():
     for endpoint in (
         "/auth/wx-login", "/auth/me", "/users/me", "/weights", "/weights/trend",
         "/checkins", "/recipes", "/exercises", "/plans/today",
+        "/users/goal", "/diet-records", "/exercise-records", "/achievements",
+        "/favorites", "/favorites/ids", "/reports/weekly",
     ):
         check(
             endpoint in api_source,
             f"[小程序] utils/api.js 未声明契约接口 {endpoint}",
+        )
+
+# ---------- 6b. tabBar 图标资源 ----------
+for icon_name in ("home", "chart", "checkin", "book", "me"):
+    for suffix in ("", "-active"):
+        check(
+            (MINIPROGRAM / f"images/tab-{icon_name}{suffix}.png").is_file(),
+            f"[小程序] 缺少 tabBar 图标 images/tab-{icon_name}{suffix}.png",
         )
 
 # ---------- 7. 管理端：关键文件与脚本 ----------

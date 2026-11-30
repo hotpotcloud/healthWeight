@@ -1,68 +1,126 @@
-.detail-hero {
+/* 运动详情 · 页面私有样式（ext- 前缀，全局类见 app.wxss） */
+
+.ext-page {
+    padding-top: 40rpx;
+    padding-bottom: 300rpx;
+}
+
+.ext-hero {
+    position: relative;
+    background: linear-gradient(135deg, #2E7FB8 0%, #4EA8DE 48%, #7CC6EE 100%);
+    box-shadow: 0 20rpx 48rpx rgba(78, 168, 222, 0.28);
+}
+
+.ext-hero-top,
+.ext-hero-title,
+.ext-hero-pills,
+.ext-hero-tip {
+    position: relative;
+}
+
+.ext-hero-emoji {
+    width: 120rpx;
+    height: 120rpx;
+    font-size: 64rpx;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.ext-hero-pill {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.ext-hero-title {
+    display: block;
+    margin-top: 28rpx;
+}
+
+.ext-hero-pills {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
 }
 
-.detail-emoji {
-    font-size: 96rpx;
-    line-height: 1.2;
+.ext-hero-pills .pill {
+    margin: 0 12rpx 8rpx 0;
 }
 
-.detail-sub {
+.ext-hero-tip {
+    display: block;
+    margin-top: 16rpx;
+    opacity: 0.92;
+}
+
+.ext-card {
+    padding-bottom: 20rpx;
+}
+
+.ext-stat-grid {
     margin-top: 12rpx;
 }
 
-.tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 24rpx;
+.ext-stat-value {
+    display: block;
+    font-size: 38rpx;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #2E7FB8;
 }
 
-.nutrition-grid {
-    margin-top: 24rpx;
+.ext-desc {
+    display: block;
+    line-height: 1.7;
 }
 
-.nutrition-value {
-    font-size: 30rpx;
-}
-
-.line-item {
+.ext-step {
     display: flex;
     align-items: flex-start;
-    padding: 16rpx 0;
-    border-bottom: 2rpx solid #f1f4f8;
+    padding: 18rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
 }
 
-.line-item:last-child {
+.ext-step:last-child {
     border-bottom: none;
 }
 
-.line-index {
-    box-sizing: border-box;
-    width: 40rpx;
-    height: 40rpx;
-    min-width: 40rpx;
-    margin-right: 16rpx;
-    line-height: 40rpx;
-    text-align: center;
+.ext-step-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44rpx;
+    height: 44rpx;
+    min-width: 44rpx;
+    margin-right: 20rpx;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #FFFFFF;
     border-radius: 50%;
-    background: #e8f6ed;
-    color: #16a34a;
-    font-size: 22rpx;
+    background: linear-gradient(135deg, #4EA8DE, #7CC6EE);
 }
 
-.line-text {
+.ext-step-text {
     flex: 1;
-    font-size: 27rpx;
+    min-width: 0;
     line-height: 1.6;
-    color: #334155;
 }
 
-.tips-text {
+.ext-footer {
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+    text-align: center;
+    background: rgba(245, 248, 246, 0.96);
+    border-top: 2rpx solid #E7EFEA;
+}
+
+.ext-footer-tip {
     display: block;
-    margin-top: 16rpx;
-    line-height: 1.7;
+    margin-bottom: 14rpx;
+}
+
+.ext-footer .btn {
+    width: 100%;
 }

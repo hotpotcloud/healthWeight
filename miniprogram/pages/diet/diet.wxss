@@ -1,0 +1,170 @@
+/* 饮食记录 · 页面私有样式（diet- 前缀，全局类见 app.wxss） */
+
+.diet-page {
+    padding-top: 40rpx;
+}
+
+.diet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.diet-title {
+    display: block;
+}
+
+.diet-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.diet-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(14, 159, 110, 0.10);
+}
+
+.diet-card {
+    padding-bottom: 24rpx;
+}
+
+.diet-ring-row {
+    display: flex;
+    align-items: center;
+}
+
+.diet-ring {
+    margin-right: 40rpx;
+}
+
+.diet-ring-value {
+    color: #0E9F6E;
+}
+
+.diet-ring-stats {
+    min-width: 0;
+}
+
+.diet-stat-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
+}
+
+.diet-stat-line:last-child {
+    border-bottom: none;
+}
+
+.diet-ring-hint {
+    margin-top: 24rpx;
+    padding: 18rpx 24rpx;
+    border-radius: 20rpx;
+    text-align: center;
+    background: #F3F9F5;
+}
+
+.diet-meal-sum {
+    margin-bottom: 24rpx;
+}
+
+.diet-meal-sum:last-child {
+    margin-bottom: 8rpx;
+}
+
+.diet-meal-head {
+    margin-bottom: 12rpx;
+}
+
+.diet-meal-track {
+    height: 14rpx;
+    border-radius: 999rpx;
+    overflow: hidden;
+    background: #EFF4F1;
+}
+
+.diet-meal-fill {
+    height: 100%;
+    border-radius: 999rpx;
+}
+
+.diet-chips {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.diet-chip {
+    margin: 0 16rpx 16rpx 0;
+    padding: 14rpx 24rpx;
+    font-size: 24rpx;
+    color: #3D534A;
+    border-radius: 999rpx;
+    background: #F3F9F5;
+    border: 2rpx solid #E7EFEA;
+}
+
+.diet-meal-row {
+    margin-bottom: 0;
+}
+
+.diet-form {
+    padding-bottom: 32rpx;
+}
+
+.diet-record {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
+}
+
+.diet-record:last-child {
+    border-bottom: none;
+}
+
+.diet-record-main {
+    margin-left: 16rpx;
+}
+
+.diet-record-name {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.diet-record-note {
+    display: block;
+    margin-top: 6rpx;
+}
+
+.diet-record-cal {
+    margin-left: 12rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #F97346;
+    white-space: nowrap;
+}
+
+.diet-pill-blue {
+    color: #2E7FB8;
+    background: #E8F3FB;
+}
+
+.diet-del-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48rpx;
+    height: 48rpx;
+    min-width: 48rpx;
+    margin-left: 16rpx;
+    padding: 0;
+    font-size: 24rpx;
+    line-height: 1;
+    color: #EF6461;
+    background: #FDEDEA;
+    border-radius: 50%;
+}

@@ -1,89 +1,145 @@
-<view class="page">
+<view class="page chk-page">
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <view class="chk-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 chk-title">今天也来打个卡 🌿</text>
+            <text class="t-sm muted chk-subtitle">一天一小步，慢慢就走到了</text>
+        </view>
+        <view class="icon-round chk-head-emoji">📅</view>
+    </view>
+
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载打卡记录</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在翻你的打卡日历</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">请检查网络或后端服务后重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次</button>
         </view>
     </block>
 
     <block wx:else>
-        <view wx:if="{{viewState === 'empty'}}" class="card">
-            <text class="h3">🌱 还没有打卡记录</text>
-            <text class="text-sm muted">完成下面这张表，开启第一次打卡吧</text>
-        </view>
 
-        <view class="card">
-            <view class="stat-grid">
-                <view class="stat-cell">
-                    <text class="stat-value">{{streak}}</text>
-                    <text class="stat-label">连续打卡 (天)</text>
+        <view class="hero-card chk-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <view class="chk-hero-inner">
+                <text class="chk-hero-label">🔥 连续打卡</text>
+                <view class="chk-hero-num-row">
+                    <text class="t-xxl chk-hero-num">{{streak}}</text>
+                    <text class="chk-hero-unit">天</text>
                 </view>
-                <view class="stat-cell">
-                    <text class="stat-value">{{total}}</text>
-                    <text class="stat-label">累计打卡 (次)</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value">{{todayChecked ? '已打卡' : '未打卡'}}</text>
-                    <text class="stat-label">今日状态</text>
-                </view>
+                <text class="chk-hero-hint">{{streakHintText}}</text>
+                <view class="chk-hero-total">累计打卡 {{total}} 次 · 每一次都算数</view>
             </view>
         </view>
 
-        <view class="card">
+        <view class="card chk-card anim-up anim-delay-2">
+            <view class="chk-cal-head">
+                <view class="chk-cal-nav" hover-class="chk-cal-nav-hover" bindtap="prevMonth">‹</view>
+                <text class="h3 chk-cal-title">{{calTitle}}</text>
+                <view class="{{nextBtnCls}}" hover-class="chk-cal-nav-hover" bindtap="nextMonth">›</view>
+            </view>
+            <view class="chk-cal-week">
+                <text class="chk-cal-week-cell" wx:for="{{weekLabels}}" wx:key="*this">{{item}}</text>
+            </view>
+            <view class="chk-cal-grid">
+                <view class="{{item.cls}}" wx:for="{{calCells}}" wx:key="key">
+                    <text class="chk-cell-inner">{{item.day}}</text>
+                </view>
+            </view>
+            <view class="chk-cal-legend">
+                <view class="chk-legend-dot"></view>
+                <text class="t-xs muted">打过卡的日子，都会亮起来 ✨</text>
+            </view>
+        </view>
+
+        <view class="card chk-card anim-up anim-delay-2">
             <view class="section-head">
-                <text class="section-title">今日打卡</text>
-                <text class="section-sub">{{form.date}}</text>
+                <text class="section-title">今天心情怎么样</text>
+                <text class="section-sub">选一个就好</text>
             </view>
+            <view class="chk-mood-row">
+                <view class="{{item.cls}}" wx:for="{{moodOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="selectMood">
+                    <text class="chk-mood-emoji">{{item.emoji}}</text>
+                    <text class="chk-mood-label">{{item.label}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card chk-card chk-form anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">顺手记一笔</text>
+                <text class="section-sub">不填也没关系</text>
+            </view>
+
             <view class="form-item">
-                <text class="form-label">今天心情怎么样</text>
-                <view class="mood-row">
-                    <view class="mood-item {{form.mood === item.value ? 'active' : ''}}" wx:for="{{moodList}}" wx:key="value" data-value="{{item.value}}" bindtap="selectMood">
-                        <text class="mood-emoji">{{item.emoji}}</text>
-                        <text class="mood-label">{{item.label}}</text>
+                <text class="form-label">今日体重（kg）</text>
+                <input class="form-input" type="digit" value="{{formWeight}}" placeholder="比如 62.5" bindinput="onWeightInput" />
+                <text class="form-hint">想记的时候再记，不用每天称 🌿</text>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">今天吃了什么</text>
+                <input class="form-input" value="{{formDietNote}}" placeholder="比如 按食谱好好吃了三餐" bindinput="onDietInput" />
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">今天动了动吗</text>
+                <input class="form-input" value="{{formExerciseNote}}" placeholder="比如 晚饭后快走 30 分钟" bindinput="onExerciseInput" />
+            </view>
+
+            <view wx:if="{{todayChecked}}" class="chk-today-tip">
+                <text class="t-sm">今天已经打过卡啦 ✨ 想改的话，直接更新就好</text>
+            </view>
+
+            <button class="{{submitCls}}" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitCheckin">{{submitText}}</button>
+        </view>
+
+        <view class="card chk-card anim-up anim-delay-4">
+            <view class="section-head">
+                <text class="section-title">最近的打卡</text>
+                <text class="section-sub">累计 {{total}} 次</text>
+            </view>
+            <block wx:if="{{isEmpty}}">
+                <view class="empty-illustration">
+                    <view class="empty-circle">🌱</view>
+                    <text class="state-title">还没有打卡记录</text>
+                    <text class="state-desc">上面选个心情，今天先打第一次吧</text>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="chk-history" wx:for="{{history}}" wx:key="id">
+                    <text class="chk-history-emoji">{{item.moodEmoji}}</text>
+                    <view class="flex-1 chk-history-main">
+                        <view class="chk-history-top">
+                            <text class="list-title chk-history-date">{{item.dateText}}</text>
+                            <text class="pill pill-brand chk-history-weight">{{item.weightText}}</text>
+                        </view>
+                        <text class="t-xs muted chk-history-mood">{{item.moodText}}</text>
+                        <text wx:if="{{item.hasNote}}" class="list-desc chk-history-note">{{item.noteText}}</text>
                     </view>
+                    <button class="chk-del-btn" hover-class="btn-hover" data-id="{{item.id}}" bindtap="confirmDelete">✕</button>
                 </view>
-            </view>
-            <view class="form-item">
-                <text class="form-label">今日体重（选填，kg）</text>
-                <input class="form-input" type="digit" placeholder="例如 62.5" value="{{form.weight}}" bindinput="onWeightInput" />
-            </view>
-            <view class="form-item">
-                <text class="form-label">饮食备注（选填）</text>
-                <input class="form-input" placeholder="例如 按食谱吃了三餐" value="{{form.dietNote}}" bindinput="onDietInput" />
-            </view>
-            <view class="form-item">
-                <text class="form-label">运动备注（选填）</text>
-                <input class="form-input" placeholder="例如 快走 30 分钟" value="{{form.exerciseNote}}" bindinput="onExerciseInput" />
-            </view>
-            <button class="btn btn-primary btn-block {{submitting ? 'btn-dim' : ''}}" disabled="{{submitting}}" bindtap="submitCheckin">{{submitting ? '提交中...' : '完成打卡'}}</button>
+            </block>
         </view>
 
-        <view class="card">
-            <view class="section-head">
-                <text class="section-title">打卡历史</text>
-                <text class="section-sub">共 {{total}} 条</text>
+        <view class="chk-medal-entry anim-up anim-delay-4" hover-class="chk-medal-entry-hover" bindtap="goAchievements">
+            <view class="chk-medal-entry-icon">🏅</view>
+            <view class="flex-1 chk-medal-entry-main">
+                <text class="h3 chk-medal-entry-title">我的成就徽章</text>
+                <text class="t-xs chk-medal-entry-desc">一路攒下的小勋章，看看解锁了哪些</text>
             </view>
-            <view class="list-item checkin-item" wx:for="{{list}}" wx:key="id">
-                <view class="list-main">
-                    <view class="list-title">{{item.moodEmoji}} {{item.moodText}} · {{item.dateText}}</view>
-                    <view class="list-desc">体重：{{item.weightText}}</view>
-                    <view wx:if="{{item.dietNote !== ''}}" class="list-desc">饮食：{{item.dietNote}}</view>
-                    <view wx:if="{{item.exerciseNote !== ''}}" class="list-desc">运动：{{item.exerciseNote}}</view>
-                </view>
-                <button class="btn btn-danger btn-sm" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
-            </view>
-            <view wx:if="{{list.length === 0}}" class="empty-hint">还没有打卡记录</view>
+            <text class="chk-medal-entry-arrow">→</text>
         </view>
+
     </block>
+
 </view>

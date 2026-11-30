@@ -5,27 +5,57 @@
     "pages/checkin/checkin",
     "pages/recipe/recipe",
     "pages/profile/profile",
+    "pages/report/report",
+    "pages/achievements/achievements",
+    "pages/goal/goal",
+    "pages/diet/diet",
+    "pages/exercise-log/exercise-log",
     "pages/recipe-detail/recipe-detail",
     "pages/exercise-detail/exercise-detail"
   ],
   "window": {
-    "navigationBarTitleText": "轻减 · 减重陪伴",
-    "navigationBarBackgroundColor": "#16a34a",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#f5f7fa",
-    "backgroundTextStyle": "light"
+    "navigationBarTitleText": "轻减",
+    "navigationBarBackgroundColor": "#F5F8F6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F8F6",
+    "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#8a94a6",
-    "selectedColor": "#16a34a",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "color": "#9AA9A2",
+    "selectedColor": "#0E9F6E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/index/index", "text": "首页" },
-      { "pagePath": "pages/weight/weight", "text": "体重" },
-      { "pagePath": "pages/checkin/checkin", "text": "打卡" },
-      { "pagePath": "pages/recipe/recipe", "text": "食谱" },
-      { "pagePath": "pages/profile/profile", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/weight/weight",
+        "text": "数据",
+        "iconPath": "images/tab-chart.png",
+        "selectedIconPath": "images/tab-chart-active.png"
+      },
+      {
+        "pagePath": "pages/checkin/checkin",
+        "text": "打卡",
+        "iconPath": "images/tab-checkin.png",
+        "selectedIconPath": "images/tab-checkin-active.png"
+      },
+      {
+        "pagePath": "pages/recipe/recipe",
+        "text": "食谱",
+        "iconPath": "images/tab-book.png",
+        "selectedIconPath": "images/tab-book-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-me.png",
+        "selectedIconPath": "images/tab-me-active.png"
+      }
     ]
   },
   "style": "v2",

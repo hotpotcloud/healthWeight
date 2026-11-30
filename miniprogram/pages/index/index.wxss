@@ -1,91 +1,514 @@
-.hero {
-    display: flex;
-    flex-direction: column;
-    margin: 12rpx 8rpx 32rpx;
+/* 轻减 · 首页 页面私有样式（全部 idx- 前缀；全局类由 app.wxss 提供，直接写色值） */
+
+.idx-page {
+    padding-top: 40rpx;
 }
 
-.hero-greeting {
+.idx-hover {
+    opacity: 0.92;
+}
+
+/* 1. 品牌头 */
+.idx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32rpx;
+}
+
+.idx-head-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.idx-greeting {
     font-size: 44rpx;
     font-weight: 700;
+    line-height: 1.3;
+    color: #14261F;
 }
 
-.hero-date {
-    margin-top: 10rpx;
+.idx-head-meta {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #7C8F86;
+}
+
+.idx-head-hint {
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    color: #3D534A;
+}
+
+.idx-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96rpx;
+    height: 96rpx;
+    flex-shrink: 0;
+    margin-left: 20rpx;
+    border-radius: 50%;
+    font-size: 52rpx;
+    background: linear-gradient(135deg, #D6F2E4, #BDEBD2);
+    box-shadow: 0 12rpx 28rpx rgba(14, 159, 110, 0.18);
+}
+
+/* 2. Hero 渐变卡 */
+.idx-hero {
+    padding-bottom: 36rpx;
+}
+
+.idx-hero-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.idx-hero-label {
+    font-size: 24rpx;
+    color: rgba(255, 255, 255, 0.86);
+    letter-spacing: 1rpx;
+}
+
+.idx-hero-streak {
+    padding: 8rpx 20rpx;
+    border-radius: 999rpx;
+    font-size: 22rpx;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.idx-hero-number {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    margin-top: 12rpx;
+}
+
+.idx-hero-value {
+    font-size: 88rpx;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2rpx;
+    color: #FFFFFF;
+}
+
+.idx-hero-unit {
+    margin-left: 12rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.idx-hero-sub {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-top: 12rpx;
     font-size: 25rpx;
-    color: #64748b;
+    color: rgba(255, 255, 255, 0.94);
 }
 
-.hero-card {
-    background: linear-gradient(135deg, #16a34a, #4ade80);
+.idx-hero-progress {
+    position: relative;
+    z-index: 1;
+    margin-top: 32rpx;
 }
 
-.hero-card .stat-value {
-    color: #ffffff;
-}
-
-.hero-card .stat-label {
-    color: #e8f6ed;
-}
-
-.hero-arrow {
-    padding: 0 20rpx;
-    color: #ffffff;
-    font-size: 40rpx;
-}
-
-.checkin-tip {
-    margin-top: 10rpx;
-}
-
-.checkin-btn {
-    margin-top: 28rpx;
-}
-
-.meal-grid {
+.idx-hero-progress-head {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14rpx;
 }
 
-.meal-item {
-    box-sizing: border-box;
+.idx-hero-progress-label {
+    font-size: 23rpx;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.idx-hero-progress-pct {
+    font-size: 23rpx;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+/* 3. 今日能量卡 */
+.idx-energy {
+    padding-bottom: 28rpx;
+}
+
+.idx-ring-wrap {
     display: flex;
-    width: 48%;
-    margin: 0 4% 20rpx 0;
-    padding: 20rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 8rpx 0 28rpx;
+}
+
+.idx-ring-value {
+    font-size: 44rpx;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0E9F6E;
+}
+
+.idx-ring-unit {
+    margin-top: 2rpx;
+    font-size: 21rpx;
+    color: #7C8F86;
+}
+
+.idx-energy-stats {
+    padding-top: 24rpx;
+    border-top: 2rpx solid #EFF4F1;
+}
+
+.idx-energy-stats .stat-cell {
+    display: flex;
     flex-direction: column;
-    border-radius: 16rpx;
-    background: #f7f9fb;
+    align-items: center;
 }
 
-.meal-item.no-margin {
+.idx-energy-val {
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #14261F;
+}
+
+.idx-blue {
+    color: #4EA8DE;
+}
+
+.idx-energy-hint {
+    margin-top: 24rpx;
+    padding: 18rpx 24rpx;
+    border-radius: 20rpx;
+    text-align: center;
+    background: #F3F9F5;
+}
+
+/* 4. 今日任务 */
+.idx-tasks {
+    padding-bottom: 28rpx;
+}
+
+.idx-task-row {
+    display: flex;
+}
+
+.idx-task {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 16rpx;
+    padding: 24rpx 8rpx;
+    border-radius: 24rpx;
+    background: #F3F9F5;
+    border: 2rpx solid #E7EFEA;
+}
+
+.idx-task:last-child {
     margin-right: 0;
 }
 
-.meal-emoji {
-    font-size: 40rpx;
+.idx-task-emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    font-size: 38rpx;
+    background: linear-gradient(135deg, #E9F6EF, #D6F2E4);
+}
+
+.idx-task-name {
+    margin-top: 14rpx;
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #14261F;
+}
+
+.idx-task-hint {
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: #7C8F86;
+}
+
+.idx-task-done {
+    background: #E7F7EE;
+    border-color: #BFE9D2;
+}
+
+.idx-task-done .idx-task-emoji {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #10B981, #34D399);
+}
+
+/* 5. 三餐推荐横滑 */
+.idx-meals {
+    margin-bottom: 24rpx;
+}
+
+.idx-more {
+    display: flex;
+    align-items: center;
+}
+
+.idx-meals-scroll {
+    width: 100%;
+    white-space: nowrap;
+}
+
+.idx-meals-row {
+    display: flex;
+    padding: 4rpx 0 12rpx;
+}
+
+.idx-meal-card {
+    display: flex;
+    flex: 0 0 300rpx;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 300rpx;
+    margin-right: 20rpx;
+    padding: 28rpx;
+    border-radius: 28rpx;
+    background: #FFFFFF;
+    box-shadow: 0 12rpx 40rpx rgba(20, 60, 45, 0.07);
+}
+
+.idx-meal-card:last-child {
+    margin-right: 0;
+}
+
+.idx-meal-emoji {
+    height: 100rpx;
+    font-size: 80rpx;
     line-height: 1.2;
 }
 
-.meal-label {
+.idx-meal-pill {
+    align-self: flex-start;
     margin-top: 8rpx;
-    font-size: 22rpx;
-    color: #16a34a;
-    font-weight: 600;
 }
 
-.meal-title {
-    margin-top: 6rpx;
-    font-size: 27rpx;
+.idx-meal-pill-blue {
+    color: #2E7FB8;
+    background: #E8F3FB;
+}
+
+.idx-meal-title {
+    display: block;
+    height: 80rpx;
+    margin-top: 16rpx;
+    overflow: hidden;
+    font-size: 29rpx;
     font-weight: 600;
     line-height: 1.4;
+    color: #14261F;
+    white-space: normal;
 }
 
-.meal-cal {
-    margin-top: 8rpx;
+.idx-meal-cal {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #F97346;
+    white-space: normal;
+}
+
+.idx-meal-cta {
+    display: block;
+    margin-top: 16rpx;
     font-size: 22rpx;
-    color: #94a3b8;
+    color: #0E9F6E;
 }
 
-.list-emoji {
+.idx-meal-card-empty {
+    border: 2rpx dashed #DCEBE1;
+    background: linear-gradient(135deg, #F7FBF8, #EDF6F0);
+    box-shadow: none;
+}
+
+.idx-meal-card-empty .idx-meal-cal {
+    font-weight: 400;
+    color: #7C8F86;
+}
+
+/* 6. 运动建议 */
+.idx-exercise {
+    padding-bottom: 12rpx;
+}
+
+.idx-ex-icon {
     margin-right: 20rpx;
+}
+
+.idx-ex-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.idx-ex-title {
+    display: block;
+}
+
+.idx-ex-main .list-desc {
+    display: block;
+}
+
+.idx-ex-pill {
+    flex-shrink: 0;
+    margin-left: 12rpx;
+}
+
+.idx-ex-arrow {
+    margin-left: 12rpx;
+    font-size: 36rpx;
+    color: #B7C8BE;
+}
+
+/* 7. 每日鼓励语 */
+.idx-tip {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    margin-bottom: 24rpx;
+    padding: 32rpx;
+    border-radius: 28rpx;
+    background: linear-gradient(135deg, #F0EDFF 0%, #F4FFFA 100%);
+}
+
+.idx-tip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88rpx;
+    height: 88rpx;
+    flex-shrink: 0;
+    margin-right: 24rpx;
+    border-radius: 24rpx;
+    font-size: 44rpx;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.idx-tip-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.idx-tip-label {
+    font-size: 22rpx;
+    font-weight: 600;
+    color: #8B7CF6;
+}
+
+.idx-tip-text {
+    margin-top: 10rpx;
+    font-size: 28rpx;
+    line-height: 1.6;
+    color: #3D534A;
+}
+
+.idx-tip-leaf {
+    margin-left: 16rpx;
+    font-size: 40rpx;
+}
+
+/* 8. 底部角标 */
+.idx-footer {
+    margin-top: 8rpx;
+}
+
+.idx-badge-row {
+    display: flex;
+}
+
+.idx-badge {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    margin-right: 16rpx;
+    padding: 28rpx 20rpx;
+    border-radius: 24rpx;
+    background: #FFFFFF;
+    box-shadow: 0 12rpx 40rpx rgba(20, 60, 45, 0.07);
+}
+
+.idx-badge:last-child {
+    margin-right: 0;
+}
+
+.idx-badge-emoji {
+    margin-right: 16rpx;
+    font-size: 44rpx;
+}
+
+.idx-badge-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.idx-badge-value {
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.idx-purple {
+    color: #8B7CF6;
+}
+
+.idx-green {
+    color: #0E9F6E;
+}
+
+.idx-badge-label {
+    margin-top: 4rpx;
+    font-size: 21rpx;
+    color: #7C8F86;
+}
+
+.idx-badge-arrow {
+    margin-left: 8rpx;
+    font-size: 36rpx;
+    color: #B7C8BE;
+}
+
+.idx-report {
+    display: flex;
+    align-items: center;
+    margin-top: 20rpx;
+    padding: 24rpx 28rpx;
+    border-radius: 24rpx;
+    background: #EFF7F2;
+}
+
+.idx-report-emoji {
+    margin-right: 16rpx;
+    font-size: 34rpx;
+}
+
+.idx-report-text {
+    flex: 1;
+    font-size: 26rpx;
+    color: #3D534A;
+}
+
+.idx-report-arrow {
+    font-size: 36rpx;
+    color: #0E9F6E;
 }

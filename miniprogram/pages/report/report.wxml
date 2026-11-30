@@ -1,0 +1,129 @@
+<view class="page rpt-page">
+
+    <view class="rpt-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 rpt-title">数据周报 📊</text>
+            <text class="t-sm muted rpt-subtitle">一周一小步，回头看看走过的路</text>
+        </view>
+        <view class="icon-round rpt-head-emoji">🌿</view>
+    </view>
+
+    <view class="card rpt-nav anim-up anim-delay-1">
+        <button class="rpt-nav-btn" hover-class="btn-hover" bindtap="prevWeek">‹ 上一周</button>
+        <view class="rpt-nav-center">
+            <text class="h3 rpt-nav-range">{{weekRangeText}}</text>
+            <text class="t-xs muted rpt-nav-hint">{{weekHintText}}</text>
+        </view>
+        <button class="rpt-nav-btn {{nextDimCls}}" hover-class="btn-hover" disabled="{{nextDisabled}}" bindtap="nextWeek">下一周 ›</button>
+    </view>
+
+    <block wx:if="{{isLoading}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在整理这一周</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{isError}}">
+        <view class="state-card">
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次吧</button>
+        </view>
+    </block>
+
+    <block wx:elif="{{isEmpty}}">
+        <view class="state-card anim-up anim-delay-2">
+            <text class="state-emoji">🌱</text>
+            <text class="state-title">这一周还很安静</text>
+            <text class="state-desc">没有记录也没关系，慢慢来就好。也可以点上面的箭头，看看别的周 🌿</text>
+        </view>
+    </block>
+
+    <block wx:else>
+
+        <view class="hero-card rpt-hero anim-up anim-delay-2">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <text class="t-sm white rpt-hero-label">本周体重变化 · 较周初</text>
+            <view class="row rpt-hero-num">
+                <text class="t-xxl white">{{heroValue}}</text>
+                <text class="t-sm white rpt-hero-unit">kg</text>
+            </view>
+            <view class="rpt-hero-pills">
+                <text class="pill rpt-hero-pill">{{heroStartText}}</text>
+                <text class="pill rpt-hero-pill">{{heroEndText}}</text>
+            </view>
+            <text class="t-sm white rpt-hero-tip">{{heroHeadline}}</text>
+        </view>
+
+        <view class="card rpt-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">这一周的节奏</text>
+                <text class="section-sub">摄入 / 消耗 · 千卡</text>
+            </view>
+            <view class="rpt-chart">
+                <view class="rpt-col" wx:for="{{bars}}" wx:key="id">
+                    <view class="rpt-bars">
+                        <view class="rpt-bar" style="{{item.intakeStyle}}"></view>
+                        <view class="rpt-bar" style="{{item.burnStyle}}"></view>
+                    </view>
+                    <text class="rpt-x-week">{{item.weekText}}</text>
+                    <text class="rpt-x-date">{{item.dateText}}</text>
+                </view>
+            </view>
+            <view class="rpt-legend">
+                <view class="rpt-legend-item">
+                    <view class="rpt-legend-dot rpt-legend-in"></view>
+                    <text class="t-xs muted">摄入</text>
+                </view>
+                <view class="rpt-legend-item">
+                    <view class="rpt-legend-dot rpt-legend-burn"></view>
+                    <text class="t-xs muted">消耗</text>
+                </view>
+                <text class="t-xs muted rpt-legend-hint">高一点，也只是这周的节奏 🌿</text>
+            </view>
+        </view>
+
+        <view class="card rpt-card anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">四个小数字</text>
+                <text class="section-sub">都是认真生活的痕迹</text>
+            </view>
+            <view class="stat-grid rpt-stats">
+                <view class="stat-cell" wx:for="{{statCells}}" wx:key="key">
+                    <text class="stat-value rpt-stat-value">{{item.value}}</text>
+                    <text class="stat-label">{{item.label}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card rpt-card anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">每天一点点</text>
+                <text class="section-sub">共 7 天</text>
+            </view>
+            <view class="rpt-day" wx:for="{{dayList}}" wx:key="id">
+                <view class="rpt-day-dot {{item.dotCls}}"></view>
+                <view class="flex-1 rpt-day-main">
+                    <text class="list-title">{{item.dateText}} · {{item.weekText}}</text>
+                    <text class="t-xs muted rpt-day-meta">{{item.metaText}}</text>
+                </view>
+                <view class="rpt-day-side">
+                    <text class="t-body bold {{item.weightCls}}">{{item.weightText}}</text>
+                    <text class="t-xs muted">{{item.checkText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card card-soft rpt-summary anim-up anim-delay-4">
+            <text class="rpt-summary-emoji">🌿</text>
+            <text class="h3 rpt-summary-text">{{summaryText}}</text>
+            <text class="t-xs muted rpt-summary-foot">数据只是参考，好好生活才是正事</text>
+        </view>
+
+    </block>
+
+</view>

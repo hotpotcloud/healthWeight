@@ -1,0 +1,91 @@
+<view class="page ach-page">
+
+    <view class="ach-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 ach-title">一路的小勋章 🏅</text>
+            <text class="t-sm muted ach-subtitle">每一枚，都是认真走过的证据</text>
+        </view>
+        <view class="icon-round ach-head-emoji">✨</view>
+    </view>
+
+    <block wx:if="{{isLoading}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在擦亮你的徽章</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{isError}}">
+        <view class="state-card">
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次</button>
+        </view>
+    </block>
+
+    <block wx:elif="{{isEmpty}}">
+        <view class="state-card">
+            <text class="state-emoji">🌱</text>
+            <text class="state-title">徽章正在路上</text>
+            <text class="state-desc">先去打个卡、记一餐，徽章会慢慢冒出来的 🌿</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="goCheckin">去打个卡</button>
+        </view>
+    </block>
+
+    <block wx:else>
+
+        <view class="hero-card ach-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <view class="ach-hero-inner">
+                <text class="ach-hero-label">已解锁徽章</text>
+                <text class="t-xxl ach-hero-num">{{progressText}}</text>
+                <text class="ach-hero-hint">{{heroHintText}}</text>
+                <view class="progress-track ach-progress-track">
+                    <view class="progress-fill" style="{{progressStyle}}"></view>
+                </view>
+                <view class="ach-hero-foot">
+                    <text class="ach-hero-foot-text">{{badgeCountText}}</text>
+                    <text class="ach-hero-foot-text">已解锁 {{unlockedCount}} 枚 ✨</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card ach-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">徽章墙</text>
+                <text class="section-sub">点一下看解锁条件</text>
+            </view>
+            <view class="ach-grid">
+                <view class="{{item.cls}}" wx:for="{{badgeList}}" wx:key="id" data-index="{{index}}" bindtap="showBadge">
+                    <text class="ach-badge-emoji">{{item.displayEmoji}}</text>
+                    <text class="ach-badge-title">{{item.title}}</text>
+                    <text class="ach-badge-desc">{{item.descText}}</text>
+                    <text class="ach-badge-status">{{item.statusText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card ach-card anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">怎么解锁呢</text>
+                <text class="section-sub">慢慢来就好</text>
+            </view>
+            <view class="ach-group" wx:for="{{groups}}" wx:key="key">
+                <view class="ach-group-icon">{{item.emoji}}</view>
+                <view class="flex-1 ach-group-main">
+                    <text class="h3 ach-group-title">{{item.title}}</text>
+                    <text class="t-sm muted ach-group-desc">{{item.desc}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="ach-foot anim-up anim-delay-4">
+            <text class="t-sm muted">不赶路，每一枚都会在对的时候出现 🌿</text>
+        </view>
+
+    </block>
+
+</view>

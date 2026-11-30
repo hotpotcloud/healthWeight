@@ -1,0 +1,268 @@
+/* 数据周报 · 页面私有样式（rpt- 前缀，全局类见 app.wxss） */
+
+.rpt-page {
+    padding-top: 40rpx;
+}
+
+.rpt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.rpt-title {
+    display: block;
+}
+
+.rpt-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.rpt-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(139, 124, 246, 0.12);
+}
+
+/* ---------- 周区间切换 ---------- */
+.rpt-nav {
+    display: flex;
+    align-items: center;
+    padding: 24rpx 20rpx;
+}
+
+.rpt-nav-btn {
+    flex-shrink: 0;
+    height: 64rpx;
+    line-height: 64rpx;
+    padding: 0 20rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #0E9F6E;
+    background: #E9F6EF;
+}
+
+.rpt-nav-btn.btn-dim {
+    opacity: 1;
+    color: #A9B8B0;
+    background: #F1F5F3;
+}
+
+.rpt-nav-center {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.rpt-nav-range {
+    display: block;
+}
+
+.rpt-nav-hint {
+    display: block;
+    margin-top: 6rpx;
+}
+
+/* ---------- Hero ---------- */
+.rpt-hero-label,
+.rpt-hero-num,
+.rpt-hero-pills,
+.rpt-hero-tip {
+    position: relative;
+}
+
+.rpt-hero-label {
+    display: block;
+}
+
+.rpt-hero-num {
+    align-items: baseline;
+    margin-top: 12rpx;
+}
+
+.rpt-hero-unit {
+    margin-left: 16rpx;
+    opacity: 0.9;
+}
+
+.rpt-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
+}
+
+.rpt-hero-pill {
+    margin: 0 12rpx 8rpx 0;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.rpt-hero-tip {
+    display: block;
+    margin-top: 16rpx;
+    opacity: 0.94;
+}
+
+/* ---------- 7 日双柱图 ---------- */
+.rpt-card {
+    padding-bottom: 24rpx;
+}
+
+.rpt-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 260rpx;
+    padding: 0 4rpx;
+    margin-top: 8rpx;
+}
+
+.rpt-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.rpt-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 200rpx;
+}
+
+.rpt-bar {
+    width: 20rpx;
+    margin: 0 3rpx;
+    border-radius: 12rpx 12rpx 4rpx 4rpx;
+}
+
+.rpt-x-week {
+    margin-top: 14rpx;
+    font-size: 22rpx;
+    color: #3D534A;
+}
+
+.rpt-x-date {
+    margin-top: 4rpx;
+    font-size: 20rpx;
+    color: #7C8F86;
+}
+
+.rpt-legend {
+    display: flex;
+    align-items: center;
+    margin-top: 24rpx;
+}
+
+.rpt-legend-item {
+    display: flex;
+    align-items: center;
+    margin-right: 24rpx;
+}
+
+.rpt-legend-dot {
+    width: 16rpx;
+    height: 16rpx;
+    margin-right: 8rpx;
+    border-radius: 50%;
+}
+
+.rpt-legend-in {
+    background: #F97346;
+}
+
+.rpt-legend-burn {
+    background: #4EA8DE;
+}
+
+.rpt-legend-hint {
+    flex: 1;
+    text-align: right;
+}
+
+/* ---------- 4 宫格 ---------- */
+.rpt-stats {
+    padding: 8rpx 0;
+}
+
+.rpt-stat-value {
+    font-size: 38rpx;
+}
+
+/* ---------- 每日明细 ---------- */
+.rpt-day {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
+}
+
+.rpt-day:last-child {
+    border-bottom: none;
+}
+
+.rpt-day-dot {
+    width: 16rpx;
+    height: 16rpx;
+    flex-shrink: 0;
+    margin-right: 20rpx;
+    border-radius: 50%;
+}
+
+.rpt-dot-checked {
+    background: #0E9F6E;
+    box-shadow: 0 0 0 6rpx rgba(14, 159, 110, 0.12);
+}
+
+.rpt-dot-idle {
+    background: #DDE7E1;
+}
+
+.rpt-day-main {
+    min-width: 0;
+}
+
+.rpt-day-meta {
+    display: block;
+    margin-top: 6rpx;
+}
+
+.rpt-day-side {
+    margin-left: 16rpx;
+    text-align: right;
+}
+
+.rpt-day-side .t-body {
+    display: block;
+}
+
+.rpt-day-side .t-xs {
+    display: block;
+    margin-top: 6rpx;
+}
+
+/* ---------- 陪伴式总结 ---------- */
+.rpt-summary {
+    padding: 40rpx 32rpx;
+    text-align: center;
+}
+
+.rpt-summary-emoji {
+    display: block;
+    margin-bottom: 12rpx;
+    font-size: 56rpx;
+}
+
+.rpt-summary-text {
+    display: block;
+    color: #0E9F6E;
+}
+
+.rpt-summary-foot {
+    display: block;
+    margin-top: 12rpx;
+}

@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "体重记录",
+  "navigationBarTitleText": "体重趋势",
   "enablePullDownRefresh": true,
   "backgroundTextStyle": "light",
   "usingComponents": {}

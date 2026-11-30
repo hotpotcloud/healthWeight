@@ -1,0 +1,150 @@
+/* 运动记录 · 页面私有样式（exl- 前缀，全局类见 app.wxss） */
+
+.exl-page {
+    padding-top: 40rpx;
+}
+
+.exl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.exl-title {
+    display: block;
+}
+
+.exl-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.exl-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(46, 127, 184, 0.12);
+}
+
+.exl-hero {
+    position: relative;
+    background: linear-gradient(135deg, #2E7FB8 0%, #4EA8DE 48%, #7CC6EE 100%);
+    box-shadow: 0 20rpx 48rpx rgba(78, 168, 222, 0.28);
+}
+
+.exl-hero-label,
+.exl-hero-num,
+.exl-hero-pills,
+.exl-hero-tip {
+    position: relative;
+}
+
+.exl-hero-label {
+    display: block;
+}
+
+.exl-hero-num {
+    align-items: baseline;
+    margin-top: 12rpx;
+}
+
+.exl-hero-unit {
+    margin-left: 16rpx;
+    opacity: 0.9;
+}
+
+.exl-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
+}
+
+.exl-hero-pill {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.20);
+}
+
+.exl-hero-pills .pill {
+    margin: 0 12rpx 8rpx 0;
+}
+
+.exl-hero-tip {
+    display: block;
+    margin-top: 16rpx;
+    opacity: 0.92;
+}
+
+.exl-card {
+    padding-bottom: 24rpx;
+}
+
+.exl-chips {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.exl-chip {
+    margin: 0 16rpx 16rpx 0;
+    padding: 14rpx 24rpx;
+    font-size: 24rpx;
+    color: #3D534A;
+    border-radius: 999rpx;
+    background: #E8F3FB;
+    border: 2rpx solid #D6E9F6;
+}
+
+.exl-form {
+    padding-bottom: 32rpx;
+}
+
+.exl-record {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
+}
+
+.exl-record:last-child {
+    border-bottom: none;
+}
+
+.exl-record-icon {
+    background: linear-gradient(135deg, #E8F3FB, #D6E9F6);
+}
+
+.exl-record-main {
+    margin-left: 20rpx;
+    min-width: 0;
+}
+
+.exl-record-name {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.exl-record-meta {
+    display: block;
+    margin-top: 6rpx;
+}
+
+.exl-record-note {
+    display: block;
+    margin-top: 4rpx;
+}
+
+.exl-del-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48rpx;
+    height: 48rpx;
+    min-width: 48rpx;
+    margin-left: 16rpx;
+    padding: 0;
+    font-size: 24rpx;
+    line-height: 1;
+    color: #EF6461;
+    background: #FDEDEA;
+    border-radius: 50%;
+}

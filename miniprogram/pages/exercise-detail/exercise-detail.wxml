@@ -1,23 +1,23 @@
-<view class="page">
+<view class="page ext-page">
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载运动详情</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在准备这次运动</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">运动可能不存在，或网络异常，请重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没能打开这个运动</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次</button>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'empty'}}">
+    <block wx:elif="{{isEmpty}}">
         <view class="state-card">
             <text class="state-emoji">🏃</text>
             <text class="state-title">没有找到这个运动</text>
@@ -26,46 +26,69 @@
     </block>
 
     <block wx:else>
-        <view class="card detail-hero">
-            <text class="detail-emoji">{{emoji}}</text>
-            <text class="h1">{{title}}</text>
-            <text class="text-sm sub detail-sub">{{categoryText}} · {{intensityText}}</text>
-            <view class="tag-row">
-                <text class="tag tag-green">{{categoryText}}</text>
-                <text class="tag">{{intensityText}}</text>
+
+        <view class="hero-card ext-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <view class="row-between ext-hero-top">
+                <view class="icon-round ext-hero-emoji">{{emoji}}</view>
+                <text class="pill ext-hero-pill">{{intensityText}}</text>
             </view>
+            <text class="h1 white ext-hero-title">{{title}}</text>
+            <view class="ext-hero-pills">
+                <text class="pill ext-hero-pill">{{categoryText}}</text>
+                <text class="pill ext-hero-pill">{{durationValue}} 分钟</text>
+                <text class="pill ext-hero-pill">约 {{burnValue}} 千卡</text>
+            </view>
+            <text class="t-sm white ext-hero-tip">不用追求完美，动起来就已经很好了 💪</text>
         </view>
 
-        <view class="card">
-            <text class="section-title">训练信息</text>
-            <view class="stat-grid nutrition-grid">
+        <view class="card ext-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">这一次训练</text>
+                <text class="section-sub">心里有个数就好</text>
+            </view>
+            <view class="stat-grid ext-stat-grid">
                 <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{intensityText}}</text>
+                    <text class="ext-stat-value">{{intensityText}}</text>
                     <text class="stat-label">强度</text>
                 </view>
                 <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{durationText}}</text>
-                    <text class="stat-label">时长</text>
+                    <text class="ext-stat-value">{{durationValue}}</text>
+                    <text class="stat-label">时长（分钟）</text>
                 </view>
                 <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{caloriesText}}</text>
-                    <text class="stat-label">预计消耗</text>
+                    <text class="ext-stat-value">{{burnValue}}</text>
+                    <text class="stat-label">预计消耗（千卡）</text>
                 </view>
             </view>
         </view>
 
-        <view wx:if="{{hasDescription}}" class="card">
-            <text class="section-title">动作说明</text>
-            <text class="text-md sub tips-text">{{description}}</text>
+        <view wx:if="{{hasDescription}}" class="card ext-card anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">动作说明</text>
+                <text class="section-sub">先了解，再开始</text>
+            </view>
+            <text class="t-body ink-2 ext-desc">{{description}}</text>
         </view>
 
-        <view class="card">
-            <text class="section-title">动作要点</text>
-            <view class="line-item" wx:for="{{keyPoints}}" wx:key="id">
-                <text class="line-index">{{index + 1}}</text>
-                <text class="line-text">{{item.text}}</text>
+        <view class="card ext-card anim-up anim-delay-4">
+            <view class="section-head">
+                <text class="section-title">动作要点</text>
+                <text class="section-sub">记住这几条就够啦</text>
             </view>
-            <view wx:if="{{keyPoints.length === 0}}" class="empty-hint">暂无动作要点</view>
+            <view class="ext-step" wx:for="{{keyPoints}}" wx:key="id">
+                <view class="ext-step-no">{{item.no}}</view>
+                <text class="t-body ext-step-text">{{item.text}}</text>
+            </view>
+            <view wx:if="{{noKeyPoints}}" class="empty-hint">暂时没有要点说明，动起来就好 💪</view>
         </view>
+
+        <view class="ext-footer">
+            <text class="t-xs muted ext-footer-tip">记下来，每一次都算数 🌱</text>
+            <button class="btn btn-primary btn-block" hover-class="btn-hover" bindtap="goLog">💪 记一次运动</button>
+        </view>
+
     </block>
+
 </view>

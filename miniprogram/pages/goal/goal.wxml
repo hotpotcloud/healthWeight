@@ -1,0 +1,101 @@
+<view class="page goal-page">
+
+    <view class="goal-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 goal-title">定个小目标 🌿</text>
+            <text class="t-sm muted goal-subtitle">不用太苛刻，舒服地往前走就好</text>
+        </view>
+        <view class="icon-round goal-head-emoji">🎯</view>
+    </view>
+
+    <block wx:if="{{isLoading}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在翻你的小目标</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{isError}}">
+        <view class="state-card">
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，缓一缓再试试</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次吧</button>
+        </view>
+    </block>
+
+    <block wx:else>
+
+        <view class="hero-card goal-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <text class="goal-hero-tag">我的目标 · 一点点靠近</text>
+            <view class="goal-ring-row">
+                <view class="ring goal-ring" style="{{ringStyle}}">
+                    <view class="ring-inner goal-ring-inner">
+                        <text class="goal-pct">{{percentText}}</text>
+                        <text class="goal-pct-label">完成度</text>
+                    </view>
+                </view>
+                <view class="flex-1 goal-hero-stats">
+                    <text class="goal-hero-line">{{lostText}}</text>
+                    <text class="goal-hero-line">{{remainingText}}</text>
+                    <text class="goal-hero-line">{{latestText}}</text>
+                </view>
+            </view>
+            <view class="goal-hero-summary">
+                <text class="goal-hero-summary-text">{{summaryText}}</text>
+            </view>
+            <view class="goal-hero-foot">
+                <text class="goal-hero-est">{{estimateText}}</text>
+                <text wx:if="{{daysLeftText}}" class="goal-days">{{daysLeftText}}</text>
+            </view>
+        </view>
+
+        <view class="card goal-form-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">把想法写下来</text>
+                <text class="section-sub">随时都能改</text>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">起始体重（kg）</text>
+                <input class="form-input" type="digit" value="{{formStart}}" placeholder="比如 65.0" bindinput="onStartInput" />
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">目标体重（kg）</text>
+                <input class="form-input" type="digit" value="{{formTarget}}" placeholder="比如 58.0" bindinput="onTargetInput" />
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">目标日期</text>
+                <picker mode="date" value="{{pickerDate}}" start="{{dateStart}}" end="{{dateEnd}}" bindchange="onDateChange">
+                    <view class="picker-value">{{formDateText}}</view>
+                </picker>
+                <view wx:if="{{hasDate}}" class="goal-clear" bindtap="clearDate">先不设日期</view>
+                <text class="form-hint">{{dateHint}}</text>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">每日热量目标（千卡）</text>
+                <input class="form-input" type="number" value="{{formCalorie}}" placeholder="比如 1500" bindinput="onCalorieInput" />
+            </view>
+
+            <button class="btn btn-primary btn-block" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitGoal">{{submitText}}</button>
+        </view>
+
+        <view class="card-soft goal-note anim-up anim-delay-3">
+            <text class="goal-note-emoji">🌿</text>
+            <view class="flex-1">
+                <text class="goal-note-title">这些数字只是帮你估算节奏</text>
+                <text class="goal-note-desc">不精确也没关系，随时都能改。慢慢来，比较快 🌿</text>
+            </view>
+        </view>
+
+        <button class="btn btn-ghost btn-block goal-back anim-up anim-delay-4" hover-class="btn-hover" bindtap="goBack">← 返回上一页</button>
+
+    </block>
+
+</view>

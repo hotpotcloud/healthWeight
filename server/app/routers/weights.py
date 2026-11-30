@@ -16,6 +16,7 @@ from ..schemas import (
     WeightListOut,
     WeightOut,
 )
+from ..services import evaluate_achievements
 
 router = APIRouter(prefix="/weights", tags=["体重记录"])
 
@@ -105,6 +106,7 @@ def upsert_weight(
 
     db.commit()
     db.refresh(record)
+    evaluate_achievements(db, user.id)
     return WeightOut.model_validate(record)
 
 

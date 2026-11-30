@@ -1,83 +1,100 @@
-<view class="page">
+<view class="page rdt-page">
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载食谱</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在端上这道菜</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">食谱可能不存在，或网络异常，请重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没能打开这份食谱</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次</button>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'empty'}}">
+    <block wx:elif="{{isEmpty}}">
         <view class="state-card">
             <text class="state-emoji">🍽️</text>
-            <text class="state-title">没有找到这个食谱</text>
+            <text class="state-title">没有找到这道食谱</text>
             <text class="state-desc">返回列表看看其他推荐吧</text>
         </view>
     </block>
 
     <block wx:else>
-        <view class="card detail-hero">
-            <text class="detail-emoji">{{emoji}}</text>
-            <text class="h1">{{title}}</text>
-            <text class="text-sm sub detail-sub">{{categoryText}} · {{caloriesText}}</text>
-            <view class="tag-row">
-                <text class="tag tag-green" wx:for="{{tags}}" wx:key="id">{{item.text}}</text>
+
+        <view class="hero-card rdt-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <view class="row-between rdt-hero-top">
+                <view class="icon-round rdt-hero-emoji">{{emoji}}</view>
+                <text class="pill rdt-hero-pill">{{categoryText}}</text>
+            </view>
+            <text class="h1 white rdt-hero-title">{{title}}</text>
+            <view class="row rdt-hero-cal">
+                <text class="t-xxl white">{{caloriesValue}}</text>
+                <text class="t-sm white rdt-hero-unit">千卡 / 份</text>
+            </view>
+            <view class="rdt-tag-row">
+                <text class="pill rdt-hero-pill" wx:for="{{tags}}" wx:key="id">{{item.text}}</text>
+            </view>
+            <text class="t-sm white rdt-hero-tip">好好吃饭，也是一种照顾自己 🌿</text>
+        </view>
+
+        <view class="card rdt-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">营养搭配</text>
+                <text class="section-sub">每份约含 {{caloriesText}}</text>
+            </view>
+            <view class="rdt-nut-row" wx:for="{{nutList}}" wx:key="key">
+                <view class="row-between rdt-nut-head">
+                    <text class="t-body ink-2">{{item.label}}</text>
+                    <text class="t-body bold">{{item.valueText}}</text>
+                </view>
+                <view class="progress-track rdt-nut-track">
+                    <view class="rdt-nut-fill" style="{{item.barStyle}}"></view>
+                </view>
             </view>
         </view>
 
-        <view class="card">
-            <text class="section-title">营养信息</text>
-            <view class="stat-grid nutrition-grid">
-                <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{caloriesText}}</text>
-                    <text class="stat-label">热量</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{proteinText}}</text>
-                    <text class="stat-label">蛋白质</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{carbsText}}</text>
-                    <text class="stat-label">碳水</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value nutrition-value">{{fatText}}</text>
-                    <text class="stat-label">脂肪</text>
-                </view>
+        <view class="card rdt-card anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">准备食材</text>
+                <text class="section-sub">按自己的口味微调就好</text>
             </view>
+            <view class="rdt-line" wx:for="{{ingredients}}" wx:key="id">
+                <view class="rdt-line-dot"></view>
+                <text class="t-body rdt-line-text">{{item.text}}</text>
+            </view>
+            <view wx:if="{{noIngredients}}" class="empty-hint">这份食谱还没写食材，先随心搭配吧</view>
         </view>
 
-        <view class="card">
-            <text class="section-title">食材清单</text>
-            <view class="line-item" wx:for="{{ingredients}}" wx:key="id">
-                <text class="line-dot">•</text>
-                <text class="line-text">{{item.text}}</text>
+        <view class="card rdt-card anim-up anim-delay-4">
+            <view class="section-head">
+                <text class="section-title">跟着做</text>
+                <text class="section-sub">不用赶，慢慢来</text>
             </view>
-            <view wx:if="{{ingredients.length === 0}}" class="empty-hint">暂无食材信息</view>
+            <view class="rdt-step" wx:for="{{steps}}" wx:key="id">
+                <view class="rdt-step-no">{{item.no}}</view>
+                <text class="t-body rdt-step-text">{{item.text}}</text>
+            </view>
+            <view wx:if="{{noSteps}}" class="empty-hint">暂时没有步骤说明</view>
         </view>
 
-        <view class="card">
-            <text class="section-title">制作步骤</text>
-            <view class="line-item" wx:for="{{steps}}" wx:key="id">
-                <text class="line-index">{{index + 1}}</text>
-                <text class="line-text">{{item.text}}</text>
-            </view>
-            <view wx:if="{{steps.length === 0}}" class="empty-hint">暂无步骤信息</view>
+        <view wx:if="{{hasTips}}" class="card card-soft rdt-tips anim-up anim-delay-4">
+            <text class="h3 rdt-tips-title">💡 小贴士</text>
+            <text class="t-body ink-2 rdt-tips-text">{{tips}}</text>
         </view>
 
-        <view wx:if="{{hasTips}}" class="card tips-card">
-            <text class="section-title">💡 小贴士</text>
-            <text class="text-md sub tips-text">{{tips}}</text>
+        <view class="rdt-footer">
+            <button class="btn btn-ghost rdt-footer-ghost" hover-class="btn-hover" bindtap="goDiet">🥣 记到今天的饮食</button>
+            <button class="btn {{favBtnCls}} rdt-footer-main" hover-class="btn-hover" disabled="{{favBusy}}" bindtap="toggleFavorite">{{favBtnText}}</button>
         </view>
+
     </block>
+
 </view>

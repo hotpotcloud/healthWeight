@@ -1,0 +1,215 @@
+/* 成就徽章 · 页面私有样式（ach- 前缀，全局类见 app.wxss） */
+
+.ach-page {
+    padding-top: 40rpx;
+}
+
+.ach-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.ach-title {
+    display: block;
+}
+
+.ach-subtitle {
+    display: block;
+    margin-top: 8rpx;
+}
+
+.ach-head-emoji {
+    margin-left: 20rpx;
+    background: rgba(139, 124, 246, 0.12);
+}
+
+/* ---------- 解锁进度 Hero（紫色氛围） ---------- */
+.hero-card.ach-hero {
+    background: linear-gradient(135deg, #6D5CE0 0%, #8B7CF6 48%, #A78BFA 100%);
+    box-shadow: 0 20rpx 48rpx rgba(139, 124, 246, 0.30);
+}
+
+.ach-hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.ach-hero-label {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.ach-hero-num {
+    display: block;
+    margin-top: 10rpx;
+    color: #FFFFFF;
+    letter-spacing: 0;
+}
+
+.ach-hero-hint {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 26rpx;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.ach-progress-track {
+    margin-top: 32rpx;
+    height: 18rpx;
+}
+
+.ach-hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20rpx;
+}
+
+.ach-hero-foot-text {
+    font-size: 22rpx;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.ach-card {
+    padding-bottom: 24rpx;
+}
+
+/* ---------- 3 列徽章网格 ---------- */
+.ach-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.ach-badge {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc((100% - 32rpx) / 3);
+    margin-right: 16rpx;
+    margin-bottom: 20rpx;
+    padding: 24rpx 12rpx;
+    border-radius: 24rpx;
+    text-align: center;
+}
+
+.ach-badge-last {
+    margin-right: 0;
+}
+
+.ach-badge-on {
+    background: linear-gradient(135deg, #8B7CF6 0%, #7FC9AC 100%);
+    box-shadow: 0 10rpx 26rpx rgba(139, 124, 246, 0.24);
+}
+
+.ach-badge-off {
+    background: #F3F9F5;
+    border: 2rpx solid #E7EFEA;
+    filter: grayscale(1);
+    opacity: 0.62;
+}
+
+.ach-badge-emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88rpx;
+    height: 88rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    font-size: 48rpx;
+    line-height: 1;
+}
+
+.ach-badge-off .ach-badge-emoji {
+    background: #E7EFEA;
+}
+
+.ach-badge-title {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.ach-badge-off .ach-badge-title {
+    color: #3D534A;
+}
+
+.ach-badge-desc {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.ach-badge-off .ach-badge-desc {
+    color: #7C8F86;
+}
+
+.ach-badge-status {
+    display: inline-block;
+    margin-top: 14rpx;
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    font-size: 20rpx;
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+}
+
+.ach-badge-off .ach-badge-status {
+    background: #E7EFEA;
+    color: #7C8F86;
+}
+
+/* ---------- 解锁条件说明 ---------- */
+.ach-group {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #EFF4F1;
+}
+
+.ach-group:last-child {
+    border-bottom: none;
+}
+
+.ach-group-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72rpx;
+    height: 72rpx;
+    flex-shrink: 0;
+    margin-right: 20rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #F0EDFF, #E9F6EF);
+    font-size: 36rpx;
+}
+
+.ach-group-main {
+    min-width: 0;
+}
+
+.ach-group-title {
+    display: block;
+    color: #14261F;
+}
+
+.ach-group-desc {
+    display: block;
+    margin-top: 6rpx;
+    line-height: 1.5;
+}
+
+.ach-foot {
+    margin-top: 8rpx;
+    padding: 24rpx 0;
+    text-align: center;
+}

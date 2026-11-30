@@ -8,7 +8,17 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..deps import require_admin
-from ..models import CheckIn, Exercise, Recipe, User, WeightRecord
+from ..models import (
+    CheckIn,
+    DietRecord,
+    Exercise,
+    ExerciseRecord,
+    FavoriteRecipe,
+    Recipe,
+    User,
+    UserAchievement,
+    WeightRecord,
+)
 from ..schemas import AdminCheckInOut, CheckInOut, StatsOverviewOut
 
 router = APIRouter(tags=["统计"])
@@ -53,4 +63,8 @@ def stats_overview(
             )
             for row, nickname in recent_rows
         ],
+        diet_record_count=_count(db, DietRecord),
+        exercise_record_count=_count(db, ExerciseRecord),
+        unlocked_achievement_count=_count(db, UserAchievement),
+        favorite_count=_count(db, FavoriteRecipe),
     )

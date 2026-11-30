@@ -16,7 +16,7 @@ from ..schemas import (
     CheckInListOut,
     CheckInOut,
 )
-from ..services import compute_streak
+from ..services import compute_streak, evaluate_achievements
 
 router = APIRouter(tags=["打卡"])
 
@@ -86,6 +86,7 @@ def upsert_checkin(
 
     db.commit()
     db.refresh(record)
+    evaluate_achievements(db, user.id)
     return CheckInOut.model_validate(record)
 
 

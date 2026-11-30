@@ -1,80 +1,103 @@
-<view class="page">
+<view class="page prf-page">
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载个人资料</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在找你的小档案</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">请检查网络或后端服务后重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，缓一缓再试试</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次吧</button>
         </view>
     </block>
 
     <block wx:else>
-        <view wx:if="{{viewState === 'empty'}}" class="card">
-            <text class="h3">🌱 还没有个人资料</text>
-            <text class="text-sm muted">在下方填写资料并保存吧</text>
-        </view>
 
-        <view class="card profile-head">
-            <text class="profile-avatar">🌿</text>
-            <view class="flex-1 profile-info">
-                <text class="h2">{{nicknameText}}</text>
-                <text class="text-sm sub profile-line">{{genderText}} · 身高 {{heightText}} · 目标 {{targetText}} kg</text>
-                <text class="text-xs muted profile-line">加入于 {{createdAtText}}</text>
+        <view class="hero-card prf-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <view class="prf-hero-top">
+                <view class="prf-avatar">{{avatarEmoji}}</view>
+                <view class="flex-1 prf-hero-info">
+                    <text class="h1 prf-nickname">{{nicknameText}}</text>
+                    <text class="t-sm prf-join">{{joinText}}</text>
+                </view>
+                <view class="icon-round prf-hero-badge">🌱</view>
+            </view>
+            <view class="prf-hero-foot">
+                <text class="prf-hero-foot-text">今天也要好好吃饭，慢慢来就好 🌿</text>
             </view>
         </view>
 
-        <view class="card">
-            <text class="section-title">打卡统计</text>
-            <view class="stat-grid profile-stats">
-                <view class="stat-cell">
-                    <text class="stat-value">{{streak}}</text>
-                    <text class="stat-label">连续打卡 (天)</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value">{{total}}</text>
-                    <text class="stat-label">累计打卡 (次)</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value profile-today">{{todayChecked ? '已打卡' : '未打卡'}}</text>
-                    <text class="stat-label">今日状态</text>
+        <view class="card prf-stats-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">一路走来的小脚印</text>
+                <text class="section-sub">每一步都算数</text>
+            </view>
+            <view class="stat-grid">
+                <view class="stat-cell" wx:for="{{statList}}" wx:key="id">
+                    <text class="stat-value">{{item.value}}</text>
+                    <text class="stat-label">{{item.label}}</text>
                 </view>
             </view>
         </view>
 
-        <view class="card">
-            <text class="section-title">编辑资料</text>
+        <view class="card prf-menu-card anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">常用</text>
+                <text class="section-sub">点一下就到</text>
+            </view>
+            <view class="list-item prf-menu-item" wx:for="{{menuList}}" wx:key="id" data-action="{{item.action}}" bindtap="onMenuTap" hover-class="prf-menu-hover">
+                <view class="icon-box prf-menu-icon">{{item.emoji}}</view>
+                <view class="list-main prf-menu-main">
+                    <text class="list-title prf-menu-title {{item.dangerCls}}">{{item.title}}</text>
+                    <text class="list-desc">{{item.desc}}</text>
+                </view>
+                <view class="list-side">
+                    <text class="prf-arrow">→</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="prf-footer anim-up anim-delay-4">
+            <text class="t-xs muted">轻减 · 陪你慢慢变好 🌿</text>
+        </view>
+
+    </block>
+
+    <view wx:if="{{showEdit}}" class="prf-mask" bindtap="closeEdit">
+        <view class="prf-sheet" catchtap="noop">
+            <view class="prf-sheet-head">
+                <text class="h2">编辑资料</text>
+                <view class="prf-sheet-close" bindtap="closeEdit">✕</view>
+            </view>
+
             <view class="form-item">
                 <text class="form-label">昵称</text>
-                <input class="form-input" placeholder="给自己起个名字" value="{{form.nickname}}" bindinput="onNicknameInput" />
+                <input class="form-input" value="{{editNickname}}" placeholder="给自己起个名字" bindinput="onEditNickname" />
             </view>
-            <view class="form-item">
-                <text class="form-label">性别</text>
-                <picker mode="selector" range="{{genderLabels}}" value="{{genderIndex}}" bindchange="onGenderChange">
-                    <view class="picker-value">{{genderLabels[genderIndex]}}</view>
-                </picker>
-            </view>
-            <view class="form-item">
-                <text class="form-label">身高 (cm)</text>
-                <input class="form-input" type="digit" placeholder="例如 165" value="{{form.heightCm}}" bindinput="onHeightInput" />
-            </view>
-            <view class="form-item">
-                <text class="form-label">目标体重 (kg)</text>
-                <input class="form-input" type="digit" placeholder="例如 55" value="{{form.targetWeightKg}}" bindinput="onTargetInput" />
-            </view>
-            <button class="btn btn-primary btn-block {{submitting ? 'btn-dim' : ''}}" disabled="{{submitting}}" bindtap="submitProfile">{{submitting ? '保存中...' : '保存资料'}}</button>
-        </view>
 
-        <view class="card card-flat">
-            <button class="btn btn-ghost btn-block" bindtap="confirmLogout">退出登录</button>
+            <view class="form-item">
+                <text class="form-label">挑个头像</text>
+                <view class="prf-emoji-row">
+                    <view class="prf-emoji-chip {{item.cls}}" wx:for="{{emojiList}}" wx:key="value" data-value="{{item.value}}" bindtap="selectEmoji">{{item.value}}</view>
+                </view>
+                <text class="form-hint">当前选的是 {{editEmoji}}</text>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">身高（cm）</text>
+                <input class="form-input" type="digit" value="{{editHeight}}" placeholder="大概就好，例如 165" bindinput="onEditHeight" />
+            </view>
+
+            <button class="btn btn-primary btn-block" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitEdit">{{submitText}}</button>
         </view>
-    </block>
+    </view>
+
 </view>

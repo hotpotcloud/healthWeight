@@ -1,55 +1,81 @@
-<view class="page">
+<view class="page rcp-page">
 
-    <view class="segment">
-        <view class="segment-item {{segment === 'recipe' ? 'active' : ''}}" data-segment="recipe" bindtap="switchSegment">🍱 食谱</view>
-        <view class="segment-item {{segment === 'exercise' ? 'active' : ''}}" data-segment="exercise" bindtap="switchSegment">🏃 运动</view>
+    <view class="rcp-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 rcp-title">吃得舒服，动得轻松 🌿</text>
+            <text class="t-sm muted rcp-subtitle">挑一份喜欢的，慢慢来就好</text>
+        </view>
+        <view class="icon-round rcp-head-emoji">🍽️</view>
     </view>
 
-    <view class="cat-row">
-        <view class="cat-item {{activeCat === item.value ? 'active' : ''}}" wx:for="{{catList}}" wx:key="value" data-value="{{item.value}}" bindtap="switchCat">{{item.emoji}} {{item.label}}</view>
+    <view class="rcp-search anim-up anim-delay-1">
+        <text class="rcp-search-icon">🔍</text>
+        <input class="rcp-search-input" value="{{keyword}}" placeholder="搜一搜想吃的 / 想练的" placeholder-class="rcp-search-ph" confirm-type="search" bindinput="onKeywordInput" />
+        <text wx:if="{{keyword}}" class="rcp-search-clear" bindtap="clearKeyword">✕</text>
     </view>
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <view class="segment anim-up anim-delay-2">
+        <view class="segment-item {{segRecipeCls}}" data-segment="recipe" bindtap="switchSegment">🥗 减脂食谱</view>
+        <view class="segment-item {{segExerciseCls}}" data-segment="exercise" bindtap="switchSegment">🏃 运动建议</view>
+    </view>
+
+    <view class="cat-row anim-up anim-delay-3">
+        <view class="cat-item {{item.cls}}" wx:for="{{catList}}" wx:key="value" data-value="{{item.value}}" bindtap="switchCat">{{item.emoji}} {{item.label}}</view>
+    </view>
+
+    <view class="rcp-filter anim-up anim-delay-3">
+        <view wx:if="{{showFavFilter}}" class="rcp-fav-chip {{favChipCls}}" bindtap="toggleFavFilter">{{favChipText}}</view>
+        <text class="rcp-filter-count">共 {{total}} 条</text>
+        <button wx:if="{{onlyFavorites}}" class="rcp-all-btn" hover-class="btn-hover" bindtap="showAll">查看全部</button>
+    </view>
+
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载内容</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在挑好内容给你</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">请检查网络或后端服务后重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次</button>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'empty'}}">
+    <block wx:elif="{{isEmpty}}">
         <view class="state-card">
-            <text class="state-emoji">🍃</text>
-            <text class="state-title">这个分类暂时没有内容</text>
-            <text class="state-desc">换个分类看看，或下拉刷新试试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">{{emptyEmoji}}</text>
+            <text class="state-title">{{emptyTitle}}</text>
+            <text class="state-desc">{{emptyDesc}}</text>
+            <button wx:if="{{onlyFavorites}}" class="btn btn-soft" hover-class="btn-hover" bindtap="showAll">查看全部</button>
+            <button wx:else class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">重新加载</button>
         </view>
     </block>
 
     <block wx:else>
-        <view class="card">
-            <view class="section-head">
-                <text class="section-title">{{segmentTitle}}</text>
-                <text class="section-sub">共 {{total}} 条</text>
-            </view>
-            <view class="list-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="goDetail">
-                <text class="emoji list-emoji">{{item.emoji}}</text>
-                <view class="list-main">
-                    <view class="list-title">{{item.title}}</view>
-                    <view class="list-desc">{{item.metaText}}</view>
-                    <view class="list-desc green">{{item.hintText}}</view>
+        <view class="rcp-sec-head section-head anim-up anim-delay-4">
+            <text class="section-title">{{segmentTitle}}</text>
+            <text class="section-sub">点卡片看详情</text>
+        </view>
+        <view class="anim-up anim-delay-4">
+            <view class="card rcp-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" data-type="{{item.type}}" bindtap="goDetail">
+                <view class="icon-box-lg rcp-card-icon">{{item.emoji}}</view>
+                <view class="flex-1 rcp-card-main">
+                    <text class="h3 rcp-card-title">{{item.title}}</text>
+                    <text class="t-sm muted rcp-card-desc">{{item.descText}}</text>
+                    <view class="rcp-pill-row">
+                        <text class="pill pill-warm">{{item.metaText}}</text>
+                        <text class="pill pill-brand">{{item.categoryText}}</text>
+                    </view>
                 </view>
-                <text class="badge">{{item.categoryText}}</text>
+                <button wx:if="{{item.isRecipeRow}}" class="rcp-fav-btn" hover-class="btn-hover" disabled="{{item.favDisabled}}" catchtap="toggleFavorite" data-id="{{item.id}}">{{item.favEmoji}}</button>
+                <text wx:else class="rcp-arrow">→</text>
             </view>
         </view>
     </block>
+
 </view>

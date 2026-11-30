@@ -1,93 +1,201 @@
-<view class="page">
+<view class="page idx-page">
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载今日计划</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在准备你今天的计划</text>
+            <text class="state-desc">稍等一下下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">请检查网络或后端服务后重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">今天的状态没加载出来</text>
+            <text class="state-desc">别着急，歇一下再看看</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次吧</button>
         </view>
     </block>
 
     <block wx:else>
-        <view wx:if="{{viewState === 'empty'}}" class="card">
-            <text class="h3">🌱 还没有今日数据</text>
-            <text class="text-sm muted">先去记录一次体重，或下拉刷新看看</text>
+
+        <!-- 1. 品牌头 -->
+        <view class="idx-head anim-up anim-delay-1">
+            <view class="idx-head-main">
+                <text class="idx-greeting">{{greeting}}，{{nickname}} 👋</text>
+                <text class="idx-head-meta">{{dateText}}</text>
+                <text class="idx-head-hint">{{headHint}}</text>
+            </view>
+            <view class="idx-avatar">{{avatarEmoji}}</view>
         </view>
 
-        <view class="hero">
-            <text class="hero-greeting">{{greeting}}，{{nickname}} 👋</text>
-            <text class="hero-date">{{dateText}}</text>
-        </view>
-
-        <view class="card hero-card">
-            <view class="row-between">
-                <view class="stat-cell">
-                    <text class="stat-value">{{latestWeightText}}</text>
-                    <text class="stat-label">当前体重 (kg)</text>
+        <!-- 2. Hero 渐变卡 -->
+        <view class="hero-card idx-hero anim-up anim-delay-1">
+            <view class="hero-glow"></view>
+            <view class="hero-glow-2"></view>
+            <view class="idx-hero-top">
+                <text class="idx-hero-label">当前体重</text>
+                <text class="idx-hero-streak">{{streakText}}</text>
+            </view>
+            <view class="idx-hero-number">
+                <text class="idx-hero-value">{{weightText}}</text>
+                <text class="idx-hero-unit">kg</text>
+            </view>
+            <text class="idx-hero-sub">{{heroSubText}}</text>
+            <view class="idx-hero-progress">
+                <view class="idx-hero-progress-head">
+                    <text class="idx-hero-progress-label">减重目标进度</text>
+                    <text class="idx-hero-progress-pct">{{goalPercentText}}</text>
                 </view>
-                <text class="hero-arrow">→</text>
-                <view class="stat-cell">
-                    <text class="stat-value">{{targetWeightText}}</text>
-                    <text class="stat-label">目标体重 (kg)</text>
+                <view class="progress-track">
+                    <view class="progress-fill" style="{{goalFillStyle}}"></view>
                 </view>
             </view>
         </view>
 
-        <view class="card">
-            <view class="row-between">
-                <view>
-                    <text class="h3">🔥 连续打卡 {{streak}} 天</text>
-                    <view class="checkin-tip">
-                        <text class="text-sm muted">{{todayChecked ? '今天已经打卡啦，继续加油' : '今天还没有打卡哦'}}</text>
+        <!-- 3. 今日能量卡 -->
+        <view class="card idx-energy anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">今日能量</text>
+                <text class="section-sub">吃动平衡，慢慢来</text>
+            </view>
+            <view class="idx-ring-wrap">
+                <view class="ring idx-ring" style="{{ringStyle}}">
+                    <view class="ring-inner">
+                        <text class="idx-ring-value">{{ringValue}}</text>
+                        <text class="idx-ring-unit">千卡</text>
                     </view>
                 </view>
             </view>
-            <button wx:if="{{todayChecked}}" class="btn btn-secondary btn-block checkin-btn" disabled="{{true}}">今日已打卡 ✓</button>
-            <button wx:else class="btn btn-primary btn-block checkin-btn" bindtap="goCheckin">去打卡</button>
+            <view class="stat-grid idx-energy-stats">
+                <view class="stat-cell">
+                    <text class="idx-energy-val warm-text">{{intakeText}}</text>
+                    <text class="stat-label">已摄入</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="idx-energy-val">{{goalText}}</text>
+                    <text class="stat-label">每日目标</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="idx-energy-val idx-blue">{{burnText}}</text>
+                    <text class="stat-label">运动消耗</text>
+                </view>
+            </view>
+            <view class="idx-energy-hint">
+                <text class="t-sm muted">{{energyHint}}</text>
+            </view>
         </view>
 
-        <view class="card">
+        <!-- 4. 今日任务 -->
+        <view class="card idx-tasks anim-up anim-delay-2">
             <view class="section-head">
-                <text class="section-title">今日三餐推荐</text>
-                <text class="section-sub">点击查看详情</text>
+                <text class="section-title">今日小任务</text>
+                <text class="section-sub">一件一件来就好</text>
             </view>
-            <view class="meal-grid">
-                <view class="meal-item {{item.noMargin ? 'no-margin' : ''}}" wx:for="{{mealList}}" wx:key="key" data-id="{{item.id}}" bindtap="goRecipe">
-                    <text class="meal-emoji">{{item.emojiMain}}</text>
-                    <text class="meal-label">{{item.label}}</text>
-                    <text class="meal-title">{{item.title}}</text>
-                    <text class="meal-cal">{{item.caloriesText}}</text>
+            <view class="idx-task-row">
+                <view class="idx-task {{checkinTaskCls}}" hover-class="idx-hover" bindtap="goCheckin">
+                    <view class="idx-task-emoji">{{checkinEmoji}}</view>
+                    <text class="idx-task-name">{{checkinTaskText}}</text>
+                    <text class="idx-task-hint">{{checkinTaskHint}}</text>
+                </view>
+                <view class="idx-task" hover-class="idx-hover" bindtap="goDiet">
+                    <view class="idx-task-emoji">🥣</view>
+                    <text class="idx-task-name">记饮食</text>
+                    <text class="idx-task-hint">记下每一口</text>
+                </view>
+                <view class="idx-task" hover-class="idx-hover" bindtap="goExerciseLog">
+                    <view class="idx-task-emoji">🏃</view>
+                    <text class="idx-task-name">记运动</text>
+                    <text class="idx-task-hint">动一动</text>
                 </view>
             </view>
         </view>
 
-        <view class="card">
+        <!-- 5. 三餐推荐 -->
+        <view class="idx-meals anim-up anim-delay-3">
             <view class="section-head">
-                <text class="section-title">今日运动建议</text>
-                <text class="section-sub">动起来 💪</text>
+                <text class="section-title">今天吃点什么</text>
+                <view class="idx-more" hover-class="idx-hover" bindtap="goRecipeList">
+                    <text class="section-sub">更多食谱 ›</text>
+                </view>
+            </view>
+            <scroll-view class="idx-meals-scroll" scroll-x enable-flex>
+                <view class="idx-meals-row">
+                    <view class="idx-meal-card {{item.cardCls}}" wx:for="{{mealList}}" wx:key="key" hover-class="idx-hover" data-id="{{item.id}}" bindtap="goRecipe">
+                        <text class="idx-meal-emoji">{{item.emoji}}</text>
+                        <text class="{{item.labelCls}} idx-meal-pill">{{item.label}}</text>
+                        <text class="idx-meal-title">{{item.title}}</text>
+                        <text class="idx-meal-cal">{{item.caloriesText}}</text>
+                        <text class="idx-meal-cta">{{item.ctaText}}</text>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+
+        <!-- 6. 运动建议卡 -->
+        <view class="card idx-exercise anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">动一动，更轻盈</text>
+                <text class="section-sub">今日推荐</text>
             </view>
             <block wx:if="{{hasExercises}}">
-                <view class="list-item" wx:for="{{exerciseList}}" wx:key="id" data-id="{{item.id}}" bindtap="goExercise">
-                    <text class="emoji list-emoji">{{item.emoji}}</text>
-                    <view class="list-main">
-                        <view class="list-title">{{item.title}}</view>
-                        <view class="list-desc">{{item.metaText}}</view>
+                <view class="list-item idx-ex-item" wx:for="{{exerciseList}}" wx:key="id" hover-class="idx-hover" data-id="{{item.id}}" bindtap="goExercise">
+                    <view class="icon-box idx-ex-icon">{{item.emoji}}</view>
+                    <view class="list-main idx-ex-main">
+                        <text class="list-title idx-ex-title">{{item.title}}</text>
+                        <text class="list-desc">{{item.metaText}}</text>
                     </view>
-                    <text class="badge">{{item.categoryText}}</text>
+                    <text class="pill pill-brand idx-ex-pill">{{item.categoryText}}</text>
+                    <text class="idx-ex-arrow">›</text>
                 </view>
             </block>
-            <view wx:else class="empty-hint">暂无运动建议</view>
-            <view class="divider"></view>
-            <button class="btn btn-ghost btn-block" bindtap="goRecipeList">查看更多食谱与运动</button>
+            <block wx:else>
+                <view class="empty-illustration">
+                    <view class="empty-circle">🧘</view>
+                    <text class="state-title">今天先好好休息吧 🌿</text>
+                    <text class="state-desc">想动一动时，去挑一个喜欢的就好</text>
+                    <button class="btn btn-soft" hover-class="btn-hover" bindtap="goRecipeList">去逛逛食谱和运动</button>
+                </view>
+            </block>
         </view>
+
+        <!-- 7. 每日鼓励语卡 -->
+        <view class="idx-tip anim-up anim-delay-4">
+            <view class="idx-tip-icon">💌</view>
+            <view class="flex-1 idx-tip-main">
+                <text class="idx-tip-label">今天想对你说</text>
+                <text class="idx-tip-text">{{dailyTip}}</text>
+            </view>
+            <text class="idx-tip-leaf">🌿</text>
+        </view>
+
+        <!-- 8. 底部角标 -->
+        <view class="idx-footer anim-up anim-delay-4">
+            <view class="idx-badge-row">
+                <view class="idx-badge" hover-class="idx-hover" bindtap="goAchievements">
+                    <text class="idx-badge-emoji">🏅</text>
+                    <view class="idx-badge-main">
+                        <text class="idx-badge-value idx-purple">{{achievementText}}</text>
+                        <text class="idx-badge-label">解锁的成就</text>
+                    </view>
+                    <text class="idx-badge-arrow">›</text>
+                </view>
+                <view class="idx-badge" hover-class="idx-hover" bindtap="goFavorites">
+                    <text class="idx-badge-emoji">💚</text>
+                    <view class="idx-badge-main">
+                        <text class="idx-badge-value idx-green">{{favoriteText}}</text>
+                        <text class="idx-badge-label">收藏的食谱</text>
+                    </view>
+                    <text class="idx-badge-arrow">›</text>
+                </view>
+            </view>
+            <view class="idx-report" hover-class="idx-hover" bindtap="goReport">
+                <text class="idx-report-emoji">📊</text>
+                <text class="idx-report-text">看看这一周的变化 · 数据周报</text>
+                <text class="idx-report-arrow">›</text>
+            </view>
+        </view>
+
     </block>
+
 </view>

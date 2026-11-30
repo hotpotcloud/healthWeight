@@ -1,16 +1,20 @@
 """数据库初始化与示例数据。
 
 运行：在 server/ 目录下执行 `python -m app.seed`，可重复执行（幂等）。
+v0.2.0：始终确保 10 个成就定义存在，并为演示用户补充目标设置与近 5 天
+饮食 / 运动记录，使首页能量卡与周报在旧库升级后也有真实数据。
 """
 
 from datetime import date, timedelta
 
 from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 from .config import get_settings
 from .database import SessionLocal, init_db
-from .models import CheckIn, Exercise, Recipe, User, WeightRecord
+from .models import CheckIn, DietRecord, Exercise, ExerciseRecord, Recipe, User, WeightRecord
 from .security import hash_password
+from .services import ensure_achievements
 
 settings = get_settings()
 
@@ -148,54 +152,144 @@ EXERCISES: list[dict] = [
     },
 ]
 
+# v0.2.0：演示用户近 5 天的饮食 / 运动示例（每天 3 条饮食 + 1 条运动）
+DEMO_DIET_SAMPLES: list[tuple[str, str, int]] = [
+    ("breakfast", "燕麦牛奶碗", 350),
+    ("lunch", "鸡胸肉藜麦沙拉", 420),
+    ("dinner", "番茄豆腐虾仁汤", 280),
+]
+DEMO_EXERCISE_SAMPLE: tuple[str, int, int] = ("快走", 30, 150)
+
+
+def ensure_demo_v02_data(db: Session) -> None:
+    """为演示用户补齐 v0.2.0 目标设置与近 5 天记录（幂等，不产生重复行）。"""
+    demo = db.execute(
+        select(User).where(User.openid == "mock_demo_user_1")
+    ).scalar_one_or_none()
+    if demo is None:
+        return
+
+    today = date.today()
+    if demo.start_weight_kg is None:
+        demo.start_weight_kg = 68.0
+    if demo.target_date is None:
+        demo.target_date = today + timedelta(days=90)
+    if demo.daily_calorie_goal is None:
+        demo.daily_calorie_goal = 1500
+    if not demo.avatar_emoji:
+        demo.avatar_emoji = "🌿"
+    db.flush()
+
+    days = [today - timedelta(days=offset) for offset in range(4, -1, -1)]
+    existing_diet = {
+        (row[0], row[1])
+        for row in db.execute(
+            select(DietRecord.recorded_date, DietRecord.food_name).where(
+                DietRecord.user_id == demo.id,
+                DietRecord.recorded_date >= days[0],
+                DietRecord.recorded_date <= today,
+            )
+        ).all()
+    }
+    existing_exercise = {
+        (row[0], row[1])
+        for row in db.execute(
+            select(ExerciseRecord.recorded_date, ExerciseRecord.exercise_name).where(
+                ExerciseRecord.user_id == demo.id,
+                ExerciseRecord.recorded_date >= days[0],
+                ExerciseRecord.recorded_date <= today,
+            )
+        ).all()
+    }
+
+    added = 0
+    for day in days:
+        for meal_type, food_name, calories in DEMO_DIET_SAMPLES:
+            if (day, food_name) in existing_diet:
+                continue
+            db.add(
+                DietRecord(
+                    user_id=demo.id,
+                    meal_type=meal_type,
+                    food_name=food_name,
+                    calories=calories,
+                    recorded_date=day,
+                    note="",
+                )
+            )
+            added += 1
+        exercise_name, duration_min, calories_burned = DEMO_EXERCISE_SAMPLE
+        if (day, exercise_name) not in existing_exercise:
+            db.add(
+                ExerciseRecord(
+                    user_id=demo.id,
+                    exercise_name=exercise_name,
+                    duration_min=duration_min,
+                    calories_burned=calories_burned,
+                    recorded_date=day,
+                    note="",
+                )
+            )
+            added += 1
+    if added:
+        print(f"[seed] 补充演示用户饮食 / 运动记录 {added} 条（近 5 天）。")
+
 
 def seed_demo_data() -> None:
-    """写入示例内容。已有食谱数据时整体跳过，保证幂等。"""
+    """写入示例内容。已有食谱数据时跳过内容写入，但成就定义与
+    演示用户 v0.2.0 数据始终确保存在，整体保持幂等。"""
     with SessionLocal() as db:
+        ensure_achievements(db)
+
         if db.scalar(select(func.count()).select_from(Recipe)):
-            print("[seed] 已存在示例数据，跳过写入。")
-            return
+            print("[seed] 已存在示例数据，跳过内容写入。")
+        else:
+            for item in RECIPES:
+                db.add(Recipe(**item))
+            for item in EXERCISES:
+                db.add(Exercise(**item))
 
-        for item in RECIPES:
-            db.add(Recipe(**item))
-        for item in EXERCISES:
-            db.add(Exercise(**item))
-
-        demo = User(
-            openid="mock_demo_user_1",
-            nickname="小美",
-            gender="female",
-            height_cm=165.0,
-            target_weight_kg=55.0,
-            role="user",
-        )
-        db.add(demo)
-        db.flush()
-
-        today = date.today()
-        weights = [63.8, 63.6, 63.5, 63.1, 62.9, 62.5]
-        for index, value in enumerate(weights):
-            db.add(
-                WeightRecord(
-                    user_id=demo.id,
-                    weight_kg=value,
-                    recorded_date=today - timedelta(days=(len(weights) - 1 - index) * 2),
-                    note="晨起空腹" if index % 2 == 0 else "",
-                )
+            demo = User(
+                openid="mock_demo_user_1",
+                nickname="小美",
+                gender="female",
+                height_cm=165.0,
+                start_weight_kg=68.0,
+                target_weight_kg=55.0,
+                target_date=date.today() + timedelta(days=90),
+                daily_calorie_goal=1500,
+                avatar_emoji="🌿",
+                role="user",
             )
-        for offset in range(4, -1, -1):
-            db.add(
-                CheckIn(
-                    user_id=demo.id,
-                    checkin_date=today - timedelta(days=offset),
-                    weight_kg=round(63.1 - (4 - offset) * 0.15, 1),
-                    mood="good" if offset % 2 == 0 else "normal",
-                    diet_note="按食谱吃了三餐，饮水 2000ml",
-                    exercise_note="快走 30 分钟",
+            db.add(demo)
+            db.flush()
+
+            today = date.today()
+            weights = [63.8, 63.6, 63.5, 63.1, 62.9, 62.5]
+            for index, value in enumerate(weights):
+                db.add(
+                    WeightRecord(
+                        user_id=demo.id,
+                        weight_kg=value,
+                        recorded_date=today - timedelta(days=(len(weights) - 1 - index) * 2),
+                        note="晨起空腹" if index % 2 == 0 else "",
+                    )
                 )
-            )
+            for offset in range(4, -1, -1):
+                db.add(
+                    CheckIn(
+                        user_id=demo.id,
+                        checkin_date=today - timedelta(days=offset),
+                        weight_kg=round(63.1 - (4 - offset) * 0.15, 1),
+                        mood="good" if offset % 2 == 0 else "normal",
+                        diet_note="按食谱吃了三餐，饮水 2000ml",
+                        exercise_note="快走 30 分钟",
+                    )
+                )
+            print("[seed] 示例数据写入完成：8 条食谱、6 条运动、1 位演示用户及其体重/打卡记录。")
+
+        ensure_demo_v02_data(db)
         db.commit()
-        print("[seed] 示例数据写入完成：8 条食谱、6 条运动、1 位演示用户及其体重/打卡记录。")
 
 
 def main() -> None:

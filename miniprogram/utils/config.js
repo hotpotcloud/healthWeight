@@ -7,7 +7,7 @@
 // {"code":404,"message":"请求的资源不存在","data":null}，导致小程序所有请求 404。
 // 实测：
 //   curl http://localhost:8000/api/health   → 404
-//   curl http://127.0.0.1:8000/api/health  → 200 {"status":"ok","app":"health-weight","version":"0.1.0"}
+//   curl http://127.0.0.1:8000/api/health  → 200 {"status":"ok","app":"health-weight","version":"0.2.0"}
 // 故这里默认写 127.0.0.1 而非 localhost。若你的环境 8000 端口无此冲突，
 // 可改回 'http://localhost:8000/api'。
 //

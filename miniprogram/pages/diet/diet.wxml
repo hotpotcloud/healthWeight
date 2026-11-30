@@ -1,0 +1,153 @@
+<view class="page diet-page">
+
+    <view class="diet-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 diet-title">好好吃饭 🌿</text>
+            <text class="t-sm muted diet-subtitle">记下每一口，也是在照顾自己</text>
+        </view>
+        <view class="icon-round diet-head-emoji">🥣</view>
+    </view>
+
+    <block wx:if="{{isLoading}}">
+        <view class="state-card">
+            <view class="spinner"></view>
+            <text class="state-title">正在翻今天的餐盘</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
+        </view>
+    </block>
+
+    <block wx:elif="{{isError}}">
+        <view class="state-card">
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次</button>
+        </view>
+    </block>
+
+    <block wx:else>
+
+        <view class="card diet-card anim-up anim-delay-1">
+            <view class="section-head">
+                <text class="section-title">{{dateTitle}} · 摄入概览</text>
+                <text class="section-sub">慢慢来，比较快</text>
+            </view>
+            <view class="diet-ring-row">
+                <view class="ring diet-ring" style="{{ringStyle}}">
+                    <view class="ring-inner">
+                        <text class="h2 diet-ring-value">{{intakeValue}}</text>
+                        <text class="t-xs muted">千卡</text>
+                    </view>
+                </view>
+                <view class="flex-1 diet-ring-stats">
+                    <view class="diet-stat-line">
+                        <text class="t-sm muted">已摄入</text>
+                        <text class="t-body bold">{{intakeText}}</text>
+                    </view>
+                    <view class="diet-stat-line">
+                        <text class="t-sm muted">还可吃</text>
+                        <text class="t-body bold brand-text">{{remainText}}</text>
+                    </view>
+                    <view class="diet-stat-line">
+                        <text class="t-sm muted">今日目标</text>
+                        <text class="t-body bold">{{goalText}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="diet-ring-hint">
+                <text class="t-sm muted">{{ringHint}}</text>
+            </view>
+        </view>
+
+        <view class="card diet-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">四餐分布</text>
+                <text class="section-sub">每一餐都算数</text>
+            </view>
+            <view class="diet-meal-sum" wx:for="{{mealList}}" wx:key="key">
+                <view class="row-between diet-meal-head">
+                    <text class="t-body">{{item.emoji}} {{item.label}}</text>
+                    <text class="t-body bold">{{item.caloriesText}}</text>
+                </view>
+                <view class="diet-meal-track">
+                    <view class="diet-meal-fill" style="{{item.barStyle}}"></view>
+                </view>
+            </view>
+        </view>
+
+        <view class="card diet-card anim-up anim-delay-2">
+            <view class="section-head">
+                <text class="section-title">常吃的，点一下</text>
+                <text class="section-sub">帮你把表单填好</text>
+            </view>
+            <view class="diet-chips">
+                <view class="diet-chip" wx:for="{{quickList}}" wx:key="id" data-name="{{item.name}}" data-calories="{{item.calories}}" data-meal="{{item.meal}}" bindtap="fillQuick">{{item.label}}</view>
+            </view>
+        </view>
+
+        <view class="card diet-card diet-form anim-up anim-delay-3">
+            <view class="section-head">
+                <text class="section-title">记一口</text>
+                <text class="section-sub">吃了什么都可以 🌿</text>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">餐次</text>
+                <view class="cat-row diet-meal-row">
+                    <view class="cat-item {{item.cls}}" wx:for="{{mealOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="selectMeal">{{item.emoji}} {{item.label}}</view>
+                </view>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">食物名称</text>
+                <input class="form-input" value="{{formFoodName}}" placeholder="比如：燕麦牛奶碗" bindinput="onFoodNameInput" />
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">热量（千卡）</text>
+                <input class="form-input" type="digit" value="{{formCalories}}" placeholder="大概就好，不用太精确" bindinput="onCaloriesInput" />
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">日期</text>
+                <picker mode="date" value="{{date}}" bindchange="onDateChange">
+                    <view class="picker-value">{{formDateText}}</view>
+                </picker>
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">备注（选填）</text>
+                <input class="form-input" value="{{formNote}}" placeholder="今天吃得挺满足的 :)" bindinput="onNoteInput" />
+            </view>
+
+            <button class="btn btn-primary btn-block" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitRecord">{{submitText}}</button>
+        </view>
+
+        <view class="card diet-card anim-up anim-delay-4">
+            <view class="section-head">
+                <text class="section-title">{{dateTitle}}的记录</text>
+                <text class="section-sub">共 {{recordCount}} 条</text>
+            </view>
+            <block wx:if="{{isEmpty}}">
+                <view class="empty-illustration">
+                    <view class="empty-circle">🥣</view>
+                    <text class="state-title">今天还没有记录，先记第一口吧 🥣</text>
+                    <text class="state-desc">上面的快捷食物点一下就能填好</text>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="diet-record" wx:for="{{records}}" wx:key="id">
+                    <text class="{{item.mealCls}}">{{item.mealText}}</text>
+                    <view class="flex-1 diet-record-main">
+                        <text class="list-title diet-record-name">{{item.foodName}}</text>
+                        <text wx:if="{{item.hasNote}}" class="t-xs muted diet-record-note">{{item.noteText}}</text>
+                    </view>
+                    <text class="diet-record-cal">{{item.caloriesText}}</text>
+                    <button class="diet-del-btn" hover-class="btn-hover" bindtap="deleteRecord" data-id="{{item.id}}">✕</button>
+                </view>
+            </block>
+        </view>
+
+    </block>
+
+</view>

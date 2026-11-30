@@ -1,101 +1,170 @@
-<view class="page">
+<view class="page wgt-page">
 
-    <block wx:if="{{viewState === 'loading'}}">
+    <view class="wgt-head anim-up anim-delay-1">
+        <view class="flex-1">
+            <text class="h1 wgt-title">体重曲线 📉</text>
+            <text class="t-sm muted wgt-subtitle">每一次记录，都是在照顾自己</text>
+        </view>
+        <view class="icon-round wgt-head-emoji">⚖️</view>
+    </view>
+
+    <block wx:if="{{isLoading}}">
         <view class="state-card">
             <view class="spinner"></view>
-            <text class="state-title">正在加载体重数据</text>
-            <text class="state-desc">稍等一下，马上就好</text>
+            <text class="state-title">正在翻体重本子</text>
+            <text class="state-desc">稍等一下，马上就好 🌿</text>
         </view>
     </block>
 
-    <block wx:elif="{{viewState === 'error'}}">
+    <block wx:elif="{{isError}}">
         <view class="state-card">
-            <text class="state-emoji">⚠️</text>
-            <text class="state-title">加载失败</text>
-            <text class="state-desc">请检查网络或后端服务后重试</text>
-            <button class="btn btn-primary" bindtap="handleRetry">重新加载</button>
+            <text class="state-emoji">🌦️</text>
+            <text class="state-title">没加载出来</text>
+            <text class="state-desc">别着急，再试一次吧</text>
+            <button class="btn btn-primary" hover-class="btn-hover" bindtap="handleRetry">再试一次吧</button>
         </view>
     </block>
 
     <block wx:else>
-        <view wx:if="{{viewState === 'empty'}}" class="card">
-            <text class="h3">🌱 还没有体重记录</text>
-            <text class="text-sm muted">在下方记录第一次体重，趋势图就会出现啦</text>
+
+        <view class="card wgt-hero anim-up anim-delay-1">
+            <text class="t-sm muted">当前体重</text>
+            <view class="row wgt-hero-num">
+                <text class="t-xxl wgt-hero-value">{{latestText}}</text>
+                <text class="t-sm muted wgt-hero-unit">kg</text>
+            </view>
+            <view class="wgt-hero-pill-row">
+                <text class="pill {{changeCls}}">{{changeText}}</text>
+                <text class="t-xs muted">{{targetText}}</text>
+            </view>
+            <text class="t-sm muted wgt-hero-hint">数字只是参考，慢慢来，比较快 🌿</text>
+            <view class="wgt-report-entry" bindtap="goReport">
+                <text class="wgt-report-text">📊 看看这一周的数据周报</text>
+                <text class="wgt-report-arrow">›</text>
+            </view>
         </view>
 
-        <view class="card">
+        <view class="segment wgt-segment anim-up anim-delay-2">
+            <view class="segment-item {{item.cls}}" wx:for="{{rangeOptions}}" wx:key="days" data-days="{{item.days}}" bindtap="changeRange">{{item.label}}</view>
+        </view>
+
+        <view class="card wgt-card anim-up anim-delay-2">
             <view class="section-head">
                 <text class="section-title">体重趋势</text>
-                <text class="section-sub">近 30 天</text>
+                <text class="section-sub">{{trendSubText}}</text>
             </view>
-            <view class="stat-grid">
-                <view class="stat-cell">
-                    <text class="stat-value">{{startText}}</text>
-                    <text class="stat-label">起始 (kg)</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value">{{latestText}}</text>
-                    <text class="stat-label">最新 (kg)</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value trend-change">{{changeText}}</text>
-                    <text class="stat-label">变化</text>
-                </view>
-                <view class="stat-cell">
-                    <text class="stat-value">{{targetText}}</text>
-                    <text class="stat-label">目标 (kg)</text>
+            <view class="chart-wrap wgt-chart-wrap">
+                <canvas type="2d" id="weightChart" class="chart-canvas wgt-canvas"></canvas>
+                <view wx:if="{{noTrend}}" class="wgt-chart-empty">
+                    <text class="wgt-chart-empty-emoji">🌱</text>
+                    <text class="t-sm muted">{{trendEmptyText}}</text>
                 </view>
             </view>
-            <view class="divider"></view>
-            <scroll-view wx:if="{{hasBars}}" scroll-x class="chart-scroll">
-                <view class="chart">
-                    <view class="chart-col" wx:for="{{bars}}" wx:key="id" style="width: {{item.barWidth}}%;">
-                        <text class="chart-value">{{item.valueText}}</text>
-                        <view class="chart-track">
-                            <view class="chart-bar" style="height: {{item.heightPercent}}%;"></view>
-                        </view>
-                        <text class="chart-label">{{item.dateLabel}}</text>
-                    </view>
+            <view class="wgt-chart-legend">
+                <view class="wgt-legend-item">
+                    <view class="wgt-legend-line"></view>
+                    <text class="t-xs muted">体重曲线</text>
                 </view>
-            </scroll-view>
-            <view wx:else class="empty-hint">暂无趋势数据，先记录一次体重吧</view>
+                <view class="wgt-legend-item">
+                    <view class="wgt-legend-dash"></view>
+                    <text class="t-xs muted">{{targetText}}</text>
+                </view>
+            </view>
         </view>
 
-        <view class="card">
+        <view class="card wgt-card anim-up anim-delay-3">
             <view class="section-head">
-                <text class="section-title">记录体重</text>
-                <text class="section-sub">同一天重复提交会覆盖</text>
+                <text class="section-title">离目标更近一点</text>
+                <text class="section-sub">{{goalTargetText}}</text>
             </view>
-            <view class="form-item">
-                <text class="form-label">体重 (kg)</text>
-                <input class="form-input" type="digit" placeholder="例如 62.5" value="{{form.weight}}" bindinput="onWeightInput" />
+            <view class="row-between wgt-goal-head">
+                <text class="t-sm muted">目标完成度</text>
+                <text class="h3 brand-text">{{goalPercentText}}</text>
             </view>
+            <view class="progress-track wgt-goal-track">
+                <view class="progress-fill wgt-goal-fill" style="{{goalBarStyle}}"></view>
+            </view>
+            <view class="stat-grid wgt-goal-grid">
+                <view class="stat-cell">
+                    <text class="stat-value wgt-goal-stat">{{goalLostText}}</text>
+                    <text class="stat-label">已经减掉</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value wgt-goal-stat">{{goalRemainingText}}</text>
+                    <text class="stat-label">还差一点</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value wgt-goal-stat">{{goalDaysText}}</text>
+                    <text class="stat-label">目标日期</text>
+                </view>
+                <view class="stat-cell">
+                    <text class="stat-value wgt-goal-stat">{{goalEstimateText}}</text>
+                    <text class="stat-label">预计达成</text>
+                </view>
+            </view>
+            <view class="wgt-goal-hint">
+                <text class="t-sm muted">{{goalHint}}</text>
+            </view>
+        </view>
+
+        <view class="card wgt-card anim-up anim-delay-4">
+            <view class="section-head">
+                <text class="section-title">每一次记录</text>
+                <text class="section-sub">共 {{recordCount}} 条</text>
+            </view>
+            <block wx:if="{{noRecords}}">
+                <view class="empty-illustration">
+                    <view class="empty-circle">⚖️</view>
+                    <text class="state-title">还没有记录，先记第一次吧 🌱</text>
+                    <text class="state-desc">点下面的按钮，轻轻记下就好</text>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="wgt-record" wx:for="{{records}}" wx:key="id">
+                    <view class="wgt-arrow {{item.arrowCls}}">{{item.arrow}}</view>
+                    <view class="flex-1 wgt-record-main">
+                        <text class="list-title wgt-record-weight">{{item.weightText}} kg</text>
+                        <text class="t-xs muted wgt-record-date">{{item.dateText}} · {{item.diffText}}</text>
+                        <text wx:if="{{item.hasNote}}" class="t-xs muted wgt-record-note">{{item.noteText}}</text>
+                    </view>
+                    <button class="wgt-del-btn" hover-class="btn-hover" bindtap="deleteWeight" data-id="{{item.id}}">✕</button>
+                </view>
+            </block>
+        </view>
+
+        <view class="wgt-fab" bindtap="openForm">
+            <text class="wgt-fab-text">＋ 记一次体重</text>
+        </view>
+
+    </block>
+
+    <view wx:if="{{showForm}}" class="wgt-mask" bindtap="closeForm">
+        <view class="wgt-sheet" catchtap="noop">
+            <view class="wgt-sheet-head">
+                <text class="h2">记一次体重 ⚖️</text>
+                <text class="t-sm muted">轻轻记下，就够了</text>
+            </view>
+
             <view class="form-item">
-                <text class="form-label">记录日期</text>
-                <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
-                    <view class="picker-value">{{form.date}}</view>
+                <text class="form-label">体重（kg）</text>
+                <input class="form-input" type="digit" value="{{formWeight}}" placeholder="比如 62.5" bindinput="onWeightInput" />
+            </view>
+
+            <view class="form-item">
+                <text class="form-label">日期</text>
+                <picker mode="date" value="{{formDate}}" bindchange="onFormDateChange">
+                    <view class="picker-value">{{formDateText}}</view>
                 </picker>
             </view>
+
             <view class="form-item">
                 <text class="form-label">备注（选填）</text>
-                <input class="form-input" placeholder="例如 晨起空腹" value="{{form.note}}" bindinput="onNoteInput" />
+                <input class="form-input" value="{{formNote}}" placeholder="比如 晨起空腹" bindinput="onNoteInput" />
             </view>
-            <button class="btn btn-primary btn-block {{submitting ? 'btn-dim' : ''}}" disabled="{{submitting}}" bindtap="submitWeight">{{submitting ? '提交中...' : '保存记录'}}</button>
-        </view>
 
-        <view class="card">
-            <view class="section-head">
-                <text class="section-title">历史记录</text>
-                <text class="section-sub">共 {{total}} 条</text>
-            </view>
-            <view class="list-item" wx:for="{{list}}" wx:key="id">
-                <view class="list-main">
-                    <view class="list-title">{{item.weightText}} kg</view>
-                    <view class="list-desc">{{item.dateText}} · {{item.noteText}}</view>
-                </view>
-                <button class="btn btn-danger btn-sm" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
-            </view>
-            <view wx:if="{{list.length === 0}}" class="empty-hint">还没有体重记录</view>
+            <button class="btn btn-primary btn-block" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitWeight">{{submitText}}</button>
+            <button class="btn btn-ghost btn-block wgt-sheet-cancel" hover-class="btn-hover" bindtap="closeForm">先不记了</button>
         </view>
-    </block>
+    </view>
+
 </view>
