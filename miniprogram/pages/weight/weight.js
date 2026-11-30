@@ -35,10 +35,10 @@ function changePill(value) {
     }
     const abs = Math.abs(n).toFixed(1);
     if (n < -0.05) {
-        return { text: '轻了 ' + abs + ' kg 🌿', cls: 'wgt-pill-down' };
+        return { text: '↓ 轻了 ' + abs + ' kg 🌿', cls: 'wgt-pill-down' };
     }
     if (n > 0.05) {
-        return { text: '重了 ' + abs + ' kg ☀️', cls: 'wgt-pill-up' };
+        return { text: '↑ 重了 ' + abs + ' kg ☀️', cls: 'wgt-pill-up' };
     }
     return { text: '这阵子很平稳 ✨', cls: 'wgt-pill-neutral' };
 }

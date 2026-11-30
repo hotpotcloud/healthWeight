@@ -186,6 +186,7 @@ Page({
                 dateText: fmt.formatDateShort(d.date),
                 intakeStyle: barStyle(d.intake, peak, '#FF8A5B', '#F97346'),
                 burnStyle: barStyle(d.burn, peak, '#7CC6EE', '#4EA8DE'),
+                checked: !!d.checked,
             };
         });
 

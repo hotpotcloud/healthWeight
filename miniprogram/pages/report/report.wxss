@@ -126,6 +126,20 @@
     align-items: center;
 }
 
+.rpt-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30rpx;
+    margin-bottom: 8rpx;
+    font-size: 22rpx;
+}
+
+.rpt-check-on {
+    font-weight: 700;
+    color: #0E9F6E;
+}
+
 .rpt-bars {
     display: flex;
     align-items: flex-end;

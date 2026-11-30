@@ -44,7 +44,7 @@
 
     <block wx:else>
 
-        <view class="hero-card rpt-hero anim-up anim-delay-2">
+        <view class="hero-card anim-up anim-delay-2">
             <view class="hero-glow"></view>
             <view class="hero-glow-2"></view>
             <text class="t-sm white rpt-hero-label">本周体重变化 · 较周初</text>
@@ -66,6 +66,9 @@
             </view>
             <view class="rpt-chart">
                 <view class="rpt-col" wx:for="{{bars}}" wx:key="id">
+                    <view class="rpt-check">
+                        <text wx:if="{{item.checked}}" class="rpt-check-on">✓</text>
+                    </view>
                     <view class="rpt-bars">
                         <view class="rpt-bar" style="{{item.intakeStyle}}"></view>
                         <view class="rpt-bar" style="{{item.burnStyle}}"></view>

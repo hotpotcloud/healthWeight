@@ -60,7 +60,7 @@
                 <text class="section-sub">吃动平衡，慢慢来</text>
             </view>
             <view class="idx-ring-wrap">
-                <view class="ring idx-ring" style="{{ringStyle}}">
+                <view class="ring" style="{{ringStyle}}">
                     <view class="ring-inner">
                         <text class="idx-ring-value">{{ringValue}}</text>
                         <text class="idx-ring-unit">千卡</text>
@@ -139,7 +139,7 @@
                 <text class="section-sub">今日推荐</text>
             </view>
             <block wx:if="{{hasExercises}}">
-                <view class="list-item idx-ex-item" wx:for="{{exerciseList}}" wx:key="id" hover-class="idx-hover" data-id="{{item.id}}" bindtap="goExercise">
+                <view class="list-item" wx:for="{{exerciseList}}" wx:key="id" hover-class="idx-hover" data-id="{{item.id}}" bindtap="goExercise">
                     <view class="icon-box idx-ex-icon">{{item.emoji}}</view>
                     <view class="list-main idx-ex-main">
                         <text class="list-title idx-ex-title">{{item.title}}</text>
